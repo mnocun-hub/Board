@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication Compass - Retrospektywa Zespołowa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .session-info {
+            background: #f7fafc;
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .session-id {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .participant-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #48bb78;
+            margin-left: 10px;
+            animation: pulse-indicator 2s infinite;
+        }
+
+        @keyframes pulse-indicator {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .timer {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            color: #667eea;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .timer.warning {
+            color: #f59e0b;
+            animation: pulse 1s infinite;
+        }
+
+        .timer.danger {
+            color: #ef4444;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .btn-export {
+            background: #f6ad55;
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: #ed8936;
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2d3748;
+        }
+
+        .section-time {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .energy-meter {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .member-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .member-name input {
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2d3748;
+            width: 100%;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .member-name input:focus {
+            outline: 2px solid #667eea;
+            border-radius: 5px;
+            padding: 2px 5px;
+        }
+
+        .energy-scale {
+            display: flex;
+            gap: 5px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .energy-dot {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .energy-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .energy-dot.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .member-note {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 80px;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .member-note:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .compass-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            margin: 40px auto;
+            min-height: 800px;
+        }
+
+        .compass-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            z-index: 10;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .compass-direction {
+            position: absolute;
+            width: 45%;
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid #e2e8f0;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .compass-direction:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .north {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-color: #48bb78;
+        }
+
+        .east {
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            border-color: #f6ad55;
+        }
+
+        .south {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-color: #667eea;
+        }
+
+        .west {
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            border-color: #fc8181;
+        }
+
+        .direction-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .direction-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .direction-subtitle {
+            font-size: 1rem;
+            color: #718096;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .sticky-area {
+            min-height: 200px;
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-content: flex-start;
+        }
+
+        .sticky-note {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            max-width: 200px;
+            cursor: move;
+            position: relative;
+            transform: rotate(-1deg);
+            transition: all 0.3s;
+            word-wrap: break-word;
+        }
+
+        .sticky-note:nth-child(even) {
+            transform: rotate(1deg);
+            background: #fbcfe8;
+        }
+
+        .sticky-note:nth-child(3n) {
+            background: #bfdbfe;
+        }
+
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 100;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .sticky-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-sticky {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 2px dashed #cbd5e0;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #667eea;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .add-sticky:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+        }
+
+        .roleplay-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .roleplay-case {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #f59e0b;
+        }
+
+        .case-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #92400e;
+        }
+
+        .case-scenario {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .case-notes {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            min-height: 150px;
+            resize: vertical;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .agreements-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .agreement-item {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #667eea;
+        }
+
+        .agreement-prompt {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #3730a3;
+        }
+
+        .agreement-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #818cf8;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .agreement-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .checkout-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 3px solid #f59e0b;
+        }
+
+        .checkout-label {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #92400e;
+        }
+
+        .checkout-label input {
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            color: #92400e;
+            text-align: center;
+            width: 100%;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .checkout-label input:focus {
+            outline: 2px solid #f59e0b;
+            border-radius: 5px;
+            padding: 2px;
+        }
+
+        .checkout-word {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .checkout-sentence {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 80px;
+            font-size: 0.9rem;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: #e2e8f0;
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .instructions {
+            background: #fffbeb;
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .instructions-title {
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            line-height: 1.8;
+            color: #78350f;
+        }
+
+        .export-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .compass-direction {
+                width: 48%;
+            }
+            
+            .roleplay-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .timer {
+                font-size: 2rem;
+            }
+            
+            .compass-container {
+                min-height: 1400px;
+            }
+            
+            .compass-direction {
+                width: 90%;
+                position: relative;
+                transform: none !important;
+                margin: 20px auto;
+            }
+            
+            .north, .south {
+                left: 50%;
+                transform: translateX(-50%) !important;
+            }
+            
+            .east, .west {
+                left: 50%;
+                transform: translateX(-50%) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🧭 Communication Compass</h1>
+                <p style="margin-top: 10px; color: #718096; font-size: 1.1rem;">Retrospektywa komunikacji zespołowej</p>
+                <div class="session-info" style="margin-top: 15px;">
+                    <span style="color: #718096;">Sesja:</span> 
+                    <span class="session-id" id="sessionId">Ładowanie...</span>
+                    <span class="participant-indicator"></span>
+                </div>
+            </div>
+            <div class="timer-controls">
+                <div class="timer" id="timer">05:00</div>
+                <button class="btn btn-primary" id="startTimer">▶ Start</button>
+                <button class="btn btn-secondary" id="nextSection">Następna →</button>
+                <button class="btn btn-export" id="exportBtn">💾 Eksport</button>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Check-in -->
+        <div class="section" id="section1">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">1️⃣ Check-in: Energy Meter</div>
+                    <p style="color: #718096; margin-top: 10px;">Każdy ocenia swoją energię komunikacyjną w ostatnim sprincie (1-10)</p>
+                </div>
+                <div class="section-time">⏱️ 5 min</div>
+            </div>
+
+            <div class="instructions">
+                <div class="instructions-title">📋 Instrukcje:</div>
+                <ul>
+                    <li>Kliknij na swoje imię i zmień je na prawdziwe</li>
+                    <li>Każda osoba wybiera swoją ocenę energii (kliknij na kropki)</li>
+                    <li>Napisz JEDNYM zdaniem DLACZEGO taki wynik (max 30 sekund/osoba)</li>
+                    <li>Wszyscy po kolei się wypowiadają</li>
+                </ul>
+            </div>
+
+            <div class="energy-meter" id="energyMeter"></div>
+        </div>
+
+        <!-- SECTION 2: 4 Directions -->
+        <div class="section" id="section2" style="display: none;">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">2️⃣ Four Directions Exercise</div>
+                    <p style="color: #718096; margin-top: 10px;">Indywidualne refleksje (5 min cicho) → Dyskusja (7 min)</p>
+                </div>
+                <div class="section-time">⏱️ 15 min</div>
+            </div>
+
+            <div class="instructions">
+                <div class="instructions-title">📋 Instrukcje - Faza A (5 min cicho):</div>
+                <ul>
+                    <li>Każdy w ciszy dodaje sticky notes (kliknij "Dodaj notatkę")</li>
+                    <li>Po 1-2 notatki na każdy kierunek</li>
+                    <li>Klikaj na sticky note żeby go edytować, X żeby usunąć</li>
+                </ul>
+                <div class="instructions-title" style="margin-top: 15px;">📋 Faza B (3 min) - Grupowanie i dyskusja (7 min)</div>
+            </div>
+
+            <div class="compass-container">
+                <div class="compass-center">COMM</div>
+                
+                <div class="compass-direction north">
+                    <div class="direction-icon">⬆️</div>
+                    <div class="direction-title" style="color: #48bb78;">CLARITY (Jasność)</div>
+                    <div class="direction-subtitle">Kiedy komunikacja była krystalicznie jasna? Kiedy była mglista?</div>
+                    <div class="sticky-area" id="north-stickies"></div>
+                    <button class="add-sticky" onclick="addSticky('north')">+ Dodaj notatkę</button>
+                </div>
+
+                <div class="compass-direction east">
+                    <div class="direction-icon">➡️</div>
+                    <div class="direction-title" style="color: #f6ad55;">SPEED (Szybkość)</div>
+                    <div class="direction-subtitle">Kiedy szybko reagowaliśmy? Kiedy odpowiedzi trwały za długo?</div>
+                    <div class="sticky-area" id="east-stickies"></div>
+                    <button class="add-sticky" onclick="addSticky('east')">+ Dodaj notatkę</button>
+                </div>
+
+                <div class="compass-direction south">
+                    <div class="direction-icon">⬇️</div>
+                    <div class="direction-title" style="color: #667eea;">SAFETY (Bezpieczeństwo)</div>
+                    <div class="direction-subtitle">Kiedy czułeś się bezpiecznie? Kiedy bałeś się coś powiedzieć?</div>
+                    <div class="sticky-area" id="south-stickies"></div>
+                    <button class="add-sticky" onclick="addSticky('south')">+ Dodaj notatkę</button>
+                </div>
+
+                <div class="compass-direction west">
+                    <div class="direction-icon">⬅️</div>
+                    <div class="direction-title" style="color: #fc8181;">DEPTH (Głębia)</div>
+                    <div class="direction-subtitle">Kiedy naprawdę się zrozumieliśmy? Kiedy mówiliśmy obok siebie?</div>
+                    <div class="sticky-area" id="west-stickies"></div>
+                    <button class="add-sticky" onclick="addSticky('west')">+ Dodaj notatkę</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Role Play -->
+        <div class="section" id="section3" style="display: none;">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">3️⃣ Role Play Reversal</div>
+                    <p style="color: #718096; margin-top: 10px;">Pary ćwiczą komunikację w trudnych sytuacjach</p>
+                </div>
+                <div class="section-time">⏱️ 10 min</div>
+            </div>
+
+            <div class="instructions">
+                <div class="instructions-title">📋 Instrukcje:</div>
+                <ul>
+                    <li>Podzielcie się na 2 pary (2x2 osoby)</li>
+                    <li>Każda para ma 3 minuty na odegranie swojego case study</li>
+                    <li>Potem każda para (2 min) pokazuje reszcie co wypracowali</li>
+                </ul>
+            </div>
+
+            <div class="roleplay-grid">
+                <div class="roleplay-case">
+                    <div class="case-title">🎭 Case Study 1: Para A & B</div>
+                    <div class="case-scenario">
+                        <strong>Sytuacja:</strong> W środku sprintu dostaliście nową pilną awarię. Musieliście zdecydować czy przerwać development czy najpierw skończyć task. Jak powinna wyglądać komunikacja w takiej sytuacji?
+                    </div>
+                    <textarea class="case-notes" id="roleplay1" placeholder="Zapiszcie wnioski z waszego role play..."></textarea>
+                </div>
+
+                <div class="roleplay-case">
+                    <div class="case-title">🎭 Case Study 2: Para C & D</div>
+                    <div class="case-scenario">
+                        <strong>Sytuacja:</strong> Programista A skończył zadanie, ale nie napisał testów. Programista B to zauważył w PR review. Jak powinni o tym porozmawiać?
+                    </div>
+                    <textarea class="case-notes" id="roleplay2" placeholder="Zapiszcie wnioski z waszego role play..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: Agreements -->
+        <div class="section" id="section4" style="display: none;">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">4️⃣ Communication Agreements</div>
+                    <p style="color: #718096; margin-top: 10px;">Konkretne zasady na następny sprint</p>
+                </div>
+                <div class="section-time">⏱️ 10 min</div>
+            </div>
+
+            <div class="instructions">
+                <div class="instructions-title">📋 Instrukcje:</div>
+                <ul>
+                    <li>Każde pytanie: wszyscy po kolei proponują odpowiedź (30 sek/osoba)</li>
+                    <li>Zespół wybiera JEDNĄ zasadę przez consensus (kciuki 👍👎)</li>
+                    <li>Wypracowujemy 4 konkretne zasady komunikacji</li>
+                </ul>
+            </div>
+
+            <div class="agreements-grid">
+                <div class="agreement-item">
+                    <div class="agreement-prompt">1️⃣ Kiedy coś jest niejasne...</div>
+                    <input type="text" class="agreement-input" id="agreement1" placeholder="→ np. Pytam na kanale zespołu w ciągu 30 minut (nie czekam do dailek)">
+                </div>
+
+                <div class="agreement-item">
+                    <div class="agreement-prompt">2️⃣ Kiedy potrzebuję szybkiego feedbacku...</div>
+                    <input type="text" class="agreement-input" id="agreement2" placeholder="→ np. Taguję osobę na Slacku + zaznaczam '🔥' jeśli pilne">
+                </div>
+
+                <div class="agreement-item">
+                    <div class="agreement-prompt">3️⃣ Kiedy mam wątpliwości czy dobrze zrozumiałem task...</div>
+                    <input type="text" class="agreement-input" id="agreement3" placeholder="→ np. Robię 5-min sync z PM/PO zamiast zgadywać">
+                </div>
+
+                <div class="agreement-item">
+                    <div class="agreement-prompt">4️⃣ Kiedy widzę że ktoś może potrzebować pomocy ale nie pyta...</div>
+                    <input type="text" class="agreement-input" id="agreement4" placeholder="→ np. Otwieram przestrzeń pytaniem 'Mogę Ci w czymś pomóc?' zamiast czekać">
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: Check-out -->
+        <div class="section" id="section5" style="display: none;">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">5️⃣ Check-out: One Word</div>
+                    <p style="color: #718096; margin-top: 10px;">Jak się czujesz po retro? Jedno słowo + opcjonalnie jedno zdanie</p>
+                </div>
+                <div class="section-time">⏱️ 5 min</div>
+            </div>
+
+            <div class="instructions">
+                <div class="instructions-title">📋 Instrukcje:</div>
+                <ul>
+                    <li>Każdy wybiera JEDNO SŁOWO które opisuje jak się czuje</li>
+                    <li>Opcjonalnie: rozwiń to w jednym zdaniu</li>
+                </ul>
+            </div>
+
+            <div class="checkout-grid" id="checkoutGrid"></div>
+
+            <div style="margin-top: 40px; text-align: center; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; color: white;">
+                <h2 style="font-size: 2rem; margin-bottom: 15px;">🎉 Gratulacje!</h2>
+                <p style="font-size: 1.2rem;">Zakończyliście retrospektywę. Pamiętajcie o waszych Communication Agreements! 🚀</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== SESSION & STATE MANAGEMENT =====
+        const SESSION_KEY = 'retro_session_' + (new URLSearchParams(window.location.search).get('session') || 'default');
+        const TEAM_SIZE = 4;
+        
+        let state = {
+            currentSection: 1,
+            timerRunning: false,
+            timeLeft: 300,
+            members: [],
+            stickies: { north: [], east: [], south: [], west: [] },
+            roleplay: { roleplay1: '', roleplay2: '' },
+            agreements: { agreement1: '', agreement2: '', agreement3: '', agreement4: '' },
+            checkout: []
+        };
+
+        // Load state from localStorage
+        function loadState() {
+            const saved = localStorage.getItem(SESSION_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+                renderState();
+            } else {
+                // Initialize members
+                for (let i = 1; i <= TEAM_SIZE; i++) {
+                    state.members.push({
+                        name: `Członek ${i}`,
+                        energy: 0,
+                        note: ''
+                    });
+                }
+                for (let i = 1; i <= TEAM_SIZE; i++) {
+                    state.checkout.push({
+                        name: `Członek ${i}`,
+                        word: '',
+                        sentence: ''
+                    });
+                }
+                saveState();
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(state));
+            // Trigger storage event for other tabs
+            window.dispatchEvent(new StorageEvent('storage', {
+                key: SESSION_KEY,
+                newValue: JSON.stringify(state)
+            }));
+        }
+
+        // Listen for changes from other tabs/users
+        window.addEventListener('storage', (e) => {
+            if (e.key === SESSION_KEY && e.newValue) {
+                state = JSON.parse(e.newValue);
+                renderState();
+            }
+        });
+
+        // ===== RENDERING =====
+        function renderState() {
+            // Render energy meter
+            const energyMeter = document.getElementById('energyMeter');
+            energyMeter.innerHTML = '';
+            state.members.forEach((member, index) => {
+                const memberDiv = document.createElement('div');
+                memberDiv.className = 'team-member';
+                memberDiv.innerHTML = `
+                    <div class="member-name">
+                        <input type="text" value="${member.name}" data-member="${index}" class="member-name-input" placeholder="Twoje imię">
+                    </div>
+                    <div class="energy-scale" data-member="${index}">
+                        ${Array.from({length: 10}, (_, i) => 
+                            `<div class="energy-dot ${i < member.energy ? 'active' : ''}" data-value="${i + 1}"></div>`
+                        ).join('')}
+                    </div>
+                    <textarea class="member-note" data-member="${index}" placeholder="Dlaczego taki wynik? (jedno zdanie)">${member.note}</textarea>
+                `;
+                energyMeter.appendChild(memberDiv);
+            });
+
+            // Add event listeners for energy meter
+            document.querySelectorAll('.member-name-input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const memberIndex = parseInt(e.target.dataset.member);
+                    state.members[memberIndex].name = e.target.value;
+                    saveState();
+                });
+            });
+
+            document.querySelectorAll('.energy-scale').forEach(scale => {
+                scale.querySelectorAll('.energy-dot').forEach(dot => {
+                    dot.addEventListener('click', function() {
+                        const memberIndex = parseInt(this.closest('.energy-scale').dataset.member);
+                        const value = parseInt(this.dataset.value);
+                        state.members[memberIndex].energy = value;
+                        saveState();
+                        renderState();
+                    });
+                });
+            });
+
+            document.querySelectorAll('.member-note').forEach(note => {
+                note.addEventListener('input', (e) => {
+                    const memberIndex = parseInt(e.target.dataset.member);
+                    state.members[memberIndex].note = e.target.value;
+                    saveState();
+                });
+            });
+
+            // Render stickies
+            ['north', 'east', 'south', 'west'].forEach(direction => {
+                const container = document.getElementById(`${direction}-stickies`);
+                if (container) {
+                    container.innerHTML = '';
+                    state.stickies[direction].forEach((text, index) => {
+                        const sticky = document.createElement('div');
+                        sticky.className = 'sticky-note';
+                        sticky.contentEditable = true;
+                        sticky.textContent = text;
+                        sticky.dataset.direction = direction;
+                        sticky.dataset.index = index;
+                        
+                        const removeBtn = document.createElement('button');
+                        removeBtn.className = 'sticky-remove';
+                        removeBtn.textContent = '×';
+                        removeBtn.onclick = () => removeSticky(direction, index);
+                        
+                        sticky.appendChild(removeBtn);
+                        container.appendChild(sticky);
+                        
+                        sticky.addEventListener('blur', (e) => {
+                            state.stickies[direction][index] = e.target.textContent.replace('×', '').trim();
+                            saveState();
+                        });
+                    });
+                }
+            });
+
+            // Render roleplay
+            ['roleplay1', 'roleplay2'].forEach(id => {
+                const textarea = document.getElementById(id);
+                if (textarea && state.roleplay[id] !== undefined) {
+                    textarea.value = state.roleplay[id];
+                }
+            });
+
+            // Render agreements
+            ['agreement1', 'agreement2', 'agreement3', 'agreement4'].forEach(id => {
+                const input = document.getElementById(id);
+                if (input && state.agreements[id] !== undefined) {
+                    input.value = state.agreements[id];
+                }
+            });
+
+            // Render checkout
+            const checkoutGrid = document.getElementById('checkoutGrid');
+            if (checkoutGrid) {
+                checkoutGrid.innerHTML = '';
+                state.checkout.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'checkout-card';
+                    card.innerHTML = `
+                        <div class="checkout-label">
+                            <input type="text" value="${item.name}" data-checkout="${index}" class="checkout-name-input" placeholder="Twoje imię">
+                        </div>
+                        <input type="text" class="checkout-word" data-checkout="${index}" data-field="word" value="${item.word}" placeholder="np. Zmotywowany">
+                        <textarea class="checkout-sentence" data-checkout="${index}" data-field="sentence" placeholder="Opcjonalnie: Rozwiń w jednym zdaniu...">${item.sentence}</textarea>
+                    `;
+                    checkoutGrid.appendChild(card);
+                });
+
+                // Add event listeners
+                document.querySelectorAll('.checkout-name-input').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const index = parseInt(e.target.dataset.checkout);
+                        state.checkout[index].name = e.target.value;
+                        saveState();
+                    });
+                });
+
+                document.querySelectorAll('.checkout-word, .checkout-sentence').forEach(input => {
+                    input.addEventListener('input', (e) => {
+                        const index = parseInt(e.target.dataset.checkout);
+                        const field = e.target.dataset.field;
+                        state.checkout[index][field] = e.target.value;
+                        saveState();
+                    });
+                });
+            }
+
+            // Update section visibility
+            for (let i = 1; i <= 5; i++) {
+                const section = document.getElementById(`section${i}`);
+                if (section) {
+                    section.style.display = i === state.currentSection ? 'block' : 'none';
+                }
+            }
+
+            // Update progress bar
+            const progress = ((state.currentSection - 1) / 5) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // ===== STICKY NOTES =====
+        function addSticky(direction) {
+            const text = prompt('Wpisz treść notatki:');
+            if (text && text.trim()) {
+                state.stickies[direction].push(text.trim());
+                saveState();
+                renderState();
+            }
+        }
+
+        function removeSticky(direction, index) {
+            state.stickies[direction].splice(index, 1);
+            saveState();
+            renderState();
+        }
+
+        // ===== TIMER =====
+        const sectionTimes = {
+            1: 300,  // 5 min
+            2: 900,  // 15 min
+            3: 600,  // 10 min
+            4: 600,  // 10 min
+            5: 300   // 5 min
+        };
+
+        let timerInterval;
+
+        function updateTimer() {
+            const minutes = Math.floor(state.timeLeft / 60);
+            const seconds = state.timeLeft % 60;
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            timerElement.classList.remove('warning', 'danger');
+            if (state.timeLeft <= 60) {
+                timerElement.classList.add('danger');
+            } else if (state.timeLeft <= 120) {
+                timerElement.classList.add('warning');
+            }
+            
+            if (state.timeLeft > 0 && state.timerRunning) {
+                state.timeLeft--;
+                saveState();
+            } else if (state.timeLeft === 0) {
+                state.timerRunning = false;
+                clearInterval(timerInterval);
+                playSound();
+                saveState();
+            }
+        }
+
+        function playSound() {
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBzCH0fPTgjMGHm7A7+OZFQ==');
+            audio.play().catch(() => {});
+        }
+
+        document.getElementById('startTimer').addEventListener('click', function() {
+            state.timerRunning = !state.timerRunning;
+            saveState();
+            
+            if (state.timerRunning) {
+                timerInterval = setInterval(updateTimer, 1000);
+                this.textContent = '⏸ Pauza';
+            } else {
+                clearInterval(timerInterval);
+                this.textContent = '▶ Start';
+            }
+        });
+
+        document.getElementById('nextSection').addEventListener('click', function() {
+            if (state.currentSection < 5) {
+                state.currentSection++;
+                state.timeLeft = sectionTimes[state.currentSection];
+                state.timerRunning = false;
+                clearInterval(timerInterval);
+                document.getElementById('startTimer').textContent = '▶ Start';
+                saveState();
+                renderState();
+                updateTimer();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // ===== EVENT LISTENERS FOR INPUTS =====
+        ['roleplay1', 'roleplay2'].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', (e) => {
+                    state.roleplay[id] = e.target.value;
+                    saveState();
+                });
+            }
+        });
+
+        ['agreement1', 'agreement2', 'agreement3', 'agreement4'].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', (e) => {
+                    state.agreements[id] = e.target.value;
+                    saveState();
+                });
+            }
+        });
+
+        // ===== EXPORT FUNCTIONALITY =====
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            const exportData = {
+                date: new Date().toISOString(),
+                session: SESSION_KEY,
+                data: state
+            };
+            
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `retrospektywa-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Dane retrospektywy zostały wyeksportowane!');
+        });
+
+        // ===== INITIALIZATION =====
+        document.getElementById('sessionId').textContent = SESSION_KEY.split('_').pop().toUpperCase();
+        loadState();
+        updateTimer();
+        
+        // Sync timer across tabs
+        setInterval(() => {
+            if (state.timerRunning) {
+                updateTimer();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
