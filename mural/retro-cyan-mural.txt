@@ -1,0 +1,102 @@
+RETRO CYAN — SZABLON DO WKLEJENIA W MURAL
+45 minut · puls, trzymamy/uwiera, co spróbujemy, trzy ustalenia
+
+════════════════════════════════════════════════════════════════
+JAK TEGO UŻYĆ
+────────────────────────────────────────────────────────────────
+Każdy blok poniżej kopiujesz osobno i wklejasz na mural w miejscu,
+gdzie ma stanąć dana sekcja. Bloki są w kolejności od lewej do prawej.
+
+Nie udało mi się sprawdzić w dokumentacji MURAL-a, czy wklejenie kilku
+linii tworzy osobną karteczkę z każdej linii, czy jedną karteczkę
+z całym tekstem — sieć tej sesji nie wypuszcza zapytań do stron MURAL-a.
+Dlatego każda linia jest krótka i sama w sobie sensowna:
+• jeśli MURAL rozbije blok na karteczki — układ jest gotowy,
+• jeśli zrobi jedną karteczkę — rozbij ją albo wklejaj linia po linii.
+Sprawdź to jednym blokiem testowym przed spotkaniem.
+
+Puste karteczki na odpowiedzi zespołu dokłada się już w MURAL-u —
+tutaj są tylko nagłówki, pytania i zasady.
+════════════════════════════════════════════════════════════════
+
+
+▼▼▼ BLOK 1 — NAGŁÓWEK TABLICY ▼▼▼
+Retro Cyan — sprint ______
+45 minut. Rozmawiamy o tym, jak nam się pracowało, nie o tym, kto co zrobił.
+Wychodzimy z trzema ustaleniami: każde z imieniem i datą.
+Z poprzedniego retro: ______
+▲▲▲ koniec bloku 1 ▲▲▲
+
+
+▼▼▼ BLOK 2 — PULS (5 min) ▼▼▼
+1 · ciężko
+2 · z trudem
+3 · znośnie
+4 · dobrze
+5 · świetnie
+▲▲▲ koniec bloku 2 ▲▲▲
+
+Ustaw te pięć karteczek w rzędzie jako kolumny. Każdy stawia jedną kropkę
+w jednej kolumnie. Rozrzut jest ciekawszy niż średnia — jeśli kropki są na
+obu końcach, zacznijcie od skrajnych.
+
+
+▼▼▼ BLOK 3 — TRZYMAMY / UWIERA (15 min) ▼▼▼
+TRZYMAMY — co działa i chcemy to zachować
+Rzeczy, które warto obronić, gdy zrobi się gorąco.
+UWIERA — co nas spowalnia albo męczy
+Konkret, nie ogólnik: co dokładnie i kiedy zabolało.
+▲▲▲ koniec bloku 3 ▲▲▲
+
+Dwie kolumny obok siebie. Piszemy równolegle i po cichu przez 7 minut,
+potem każdy czyta swoje na głos, bez dyskusji. Dyskusja jest w następnym kroku.
+
+
+▼▼▼ BLOK 4 — CO SPRÓBUJEMY (10 min) ▼▼▼
+CO SPRÓBUJEMY
+Na każde „uwiera” piszemy pomysł, co z tym zrobić.
+Każdy ma 2 kropki do rozdania na pomysły.
+Trzy pomysły z największą liczbą kropek idą do ustaleń.
+▲▲▲ koniec bloku 4 ▲▲▲
+
+
+▼▼▼ BLOK 5 — TRZY USTALENIA (15 min) ▼▼▼
+TRZY USTALENIA
+Maksymalnie trzy zmiany. Każda z imieniem i datą.
+KTO
+CO ZMIENIAMY
+DO KIEDY
+▲▲▲ koniec bloku 5 ▲▲▲
+
+Pod nagłówkami KTO / CO ZMIENIAMY / DO KIEDY zostawcie trzy rzędy pustych
+karteczek. Wiersz bez imienia albo bez daty nie przeżyje do następnego retro.
+
+
+▼▼▼ BLOK 6 — ZASADA NA KONIEC ▼▼▼
+Następne retro zaczynamy od rozliczenia tych trzech wierszy.
+Nic poza nimi nie jest zobowiązaniem zespołu.
+▲▲▲ koniec bloku 6 ▲▲▲
+
+
+════════════════════════════════════════════════════════════════
+WARIANT TABELARYCZNY — TRZY USTALENIA
+────────────────────────────────────────────────────────────────
+Jeśli wolisz wkleić ustalenia z arkusza (Excel, Google Sheets), skopiuj
+poniższe trzy kolumny stamtąd zamiast z tego pliku — wklejanie z arkusza
+bywa obsługiwane inaczej niż zwykły tekst. Kolumny rozdzielone tabulatorem:
+
+KTO	CO ZMIENIAMY	DO KIEDY
+
+
+
+════════════════════════════════════════════════════════════════
+PROWADZENIE
+────────────────────────────────────────────────────────────────
+Czasy etapów: 5 · 15 · 10 · 15 minut.
+Jeśli Wasz MURAL ma wbudowany timer i głosowanie kropkami, użyjcie ich —
+nie mogłam sprawdzić, jak te funkcje nazywają się w interfejsie.
+Alternatywnie: zwykły minutnik i kropki rysowane ręcznie na karteczkach.
+
+Klikalna wersja tej samej retrospektywy, gdzie kropki i etapy liczą się same:
+https://claude.ai/artifact/KM4dzinA13dVPj8n26Qj4r
+════════════════════════════════════════════════════════════════

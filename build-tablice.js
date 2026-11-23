@@ -15,6 +15,8 @@ const TEAMS = [
   ["yellow", "Yellow"],
   ["cyan", "Cyan"],
   ["orange", "Orange"],
+  ["commercial", "Commercial"],
+  ["red", "RED"],
 ];
 
 const src = path.join(__dirname, "retro-zespolu.template.html");

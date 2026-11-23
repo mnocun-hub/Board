@@ -20,6 +20,7 @@
 }
 [data-team="blue"]{--team:#2f6fd6}[data-team="grey"]{--team:#64707e}[data-team="amber"]{--team:#c8820a}
 [data-team="yellow"]{--team:#bd9a00}[data-team="cyan"]{--team:#0f8f9e}[data-team="orange"]{--team:#d2591f}
+[data-team="commercial"]{--team:#2f7d55}[data-team="red"]{--team:#bd3a28}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#10161c; --paper:#182028; --paper-2:#1f2932; --line:#2c3843;
@@ -35,6 +36,8 @@
   :root:not([data-theme="light"]) [data-team="yellow"]{--team:#e8cf3f}
   :root:not([data-theme="light"]) [data-team="cyan"]{--team:#45c8d8}
   :root:not([data-theme="light"]) [data-team="orange"]{--team:#f5884a}
+  :root:not([data-theme="light"]) [data-team="commercial"]{--team:#6fc795}
+  :root:not([data-theme="light"]) [data-team="red"]{--team:#f0897a}
 }
 :root[data-theme="dark"]{
   --bg:#10161c; --paper:#182028; --paper-2:#1f2932; --line:#2c3843;
@@ -50,6 +53,8 @@
 :root[data-theme="dark"] [data-team="yellow"]{--team:#e8cf3f}
 :root[data-theme="dark"] [data-team="cyan"]{--team:#45c8d8}
 :root[data-theme="dark"] [data-team="orange"]{--team:#f5884a}
+:root[data-theme="dark"] [data-team="commercial"]{--team:#6fc795}
+:root[data-theme="dark"] [data-team="red"]{--team:#f0897a}
 
 html{height:100%;box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box}
@@ -277,8 +282,8 @@ h1 .tn{color:var(--team);font-family:var(--mono);font-size:.62em;font-weight:600
 <script>
 (() => {
 "use strict";
-const TEAMS = [["blue","Blue"],["grey","Grey"],["amber","Amber"],["yellow","Yellow"],["cyan","Cyan"],["orange","Orange"]];
-const TCOL = {blue:"#2f6fd6",grey:"#64707e",amber:"#c8820a",yellow:"#bd9a00",cyan:"#0f8f9e",orange:"#d2591f"};
+const TEAMS = [["blue","Blue"],["grey","Grey"],["amber","Amber"],["yellow","Yellow"],["cyan","Cyan"],["orange","Orange"],["commercial","Commercial"],["red","RED"]];
+const TCOL = {blue:"#2f6fd6",grey:"#64707e",amber:"#c8820a",yellow:"#bd9a00",cyan:"#0f8f9e",orange:"#d2591f",commercial:"#2f7d55",red:"#bd3a28"};
 const STAGES = [
   {key:"start",  num:null,title:"Start",            chip:"Start",      min:0, w:560},
   {key:"pulse",  num:"1", title:"Puls",             chip:"Puls",       min:5, w:760},
