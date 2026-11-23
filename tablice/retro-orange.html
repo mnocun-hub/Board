@@ -1,4 +1,4 @@
-<title>Retro na trzy ustalenia</title>
+<title>Retro Orange</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,12 +246,11 @@ h1 .tn{color:var(--team);font-family:var(--mono);font-size:.62em;font-weight:600
 @media (max-width:760px){.sub,#btnPeek{display:none}.desk{justify-content:flex-start}.pbody{padding:0 15px 20px}}
 </style>
 
-<div class="app" id="app" data-team="blue">
+<div class="app" id="app" data-team="orange">
   <header class="top">
     <div class="brand">
-      <h1>Retro na trzy ustalenia <span class="tn" id="teamName">Blue</span></h1>
-      <div class="sub">45 minut · sprint <input id="sprint" placeholder="np. S5" maxlength="18" aria-label="Sprint lub okres"> · <span id="roleNote">podgląd</span></div>
-      <div class="teams" id="teams" role="group" aria-label="Wybierz zespół"></div>
+      <h1>Retro <span class="tn" id="teamName">Orange</span></h1>
+      <div class="sub">45 minut · trzy ustalenia · sprint <input id="sprint" placeholder="np. S5" maxlength="18" aria-label="Sprint lub okres"> · <span id="roleNote">podgląd</span></div>
     </div>
     <div class="desk">
       <span class="pill" id="status" data-s="wait"><i></i><span>Łączenie…</span></span>
@@ -301,8 +300,10 @@ let toastT; const toast = m => { const t=$("#toast"); t.textContent=m; t.hidden=
 
 /* ---------- state ---------- */
 const DEF_BOARD = {stage:0, timer:{running:false,endsAt:0,remaining:null}, sprint:""};
-let team = "blue", board = clone(DEF_BOARD);
-let db=null, mode="wait", uid=null, isFacil=false, canWrite=true, peek=false, live=false, boardLoaded=false, lastStage=null;
+let team = "orange", board = clone(DEF_BOARD);
+/* isFacil — może przeklikiwać etapy i timer: każda osoba z prawem zapisu.
+   isAdmin — Edytor/właściciel tablicy: dodatkowo może poprawiać cudze karteczki. */
+let db=null, mode="wait", uid=null, isFacil=false, isAdmin=false, canWrite=true, peek=false, live=false, boardLoaded=false, lastStage=null;
 let notes=[]; const byZone=new Map();
 const allVotes=new Map(); let myVotes={}, votesLoaded=false;
 const fieldDocs={}; let editing=null, editorEl=null; const dirty=new Set();
@@ -322,11 +323,11 @@ const BODY = {
     <ul class="howto">
       <li><span class="ic n"></span><span><b>Karteczki</b> dodajesz przyciskiem „+”. Enter zapisuje, Shift+Enter to nowa linia. Swoją możesz poprawić albo usunąć.</span></li>
       <li><span class="ic d"></span><span><b>Kropki</b> stawiasz kliknięciem. W Pulsie jedna na osobę, w „Co spróbujemy” dwie.</span></li>
-      <li><span class="ic l">${LOCK}</span><span><b>Kolejne etapy</b> odkrywa prowadzący — tablica sama przewinie się do nowego etapu.</span></li>
+      <li><span class="ic l">${LOCK}</span><span><b>Kolejne etapy</b> są zamknięte, dopóki ktoś nie kliknie „Dalej”. Może to zrobić każdy z zespołu — tablica przewinie się wtedy wszystkim.</span></li>
     </ul>
     <div class="colhead">Przebieg (45 min)</div>
     <ol class="plan">${STAGES.slice(1).map(s=>`<li><span class="pn">${s.num}</span><span>${esc(s.title)}</span><span class="pm">${s.min} min</span></li>`).join("")}</ol>
-    <p class="fine">Tablica jest osobna dla każdego zespołu — przełącznik kolorów u góry. Nikt nie wchodzi drugiemu w kadr.</p>`,
+    <p class="fine">To tablica tylko zespołu Orange — każdy zespół ma własny link i nie widzi cudzych karteczek. Prowadzić może każdy: przyciski „Dalej” i timer działają dla wszystkich, więc nie trzeba czekać na jedną osobę.</p>`,
 
   pulse: () => `${head(1)}<p class="lede">Jedna kropka na osobę: <b>jak nam się pracowało w tym sprincie</b>. Rozrzut jest ciekawszy niż średnia — jeśli kropki są na obu końcach, zaczynamy od tego.</p>
     <div class="pulse">${PULSE.map((l,k)=>`<div class="pcol"><span class="pnum">${k+1}</span><span class="plab">${esc(l)}</span><button type="button" class="pbox" data-pulse="${k+1}" aria-label="Postaw kropkę: ${k+1}, ${esc(l)}"><span class="pdots"></span><span class="vl">moja kropka</span></button></div>`).join("")}</div>
@@ -375,22 +376,12 @@ function setTeam(t, {remember=true}={}){
   if (!TCOL[t]) t = "blue";
   team = t; $("#app").dataset.team = t;
   $("#teamName").textContent = TEAMS.find(x=>x[0]===t)[1];
-  $$("#teams .tchip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.team===t)));
-  if (remember) { try { localStorage.setItem("retro3-team", t); } catch {} }
   retargetFields();
   board = clone(DEF_BOARD); boardLoaded = false; lastStage = null;
   notes = []; byZone.clear(); editing = null; editorEl = null;
   applyBoard(); renderAllZones(); renderVotes(); applyFields();
   if (db) subscribe();
 }
-$("#teams").replaceChildren(...TEAMS.map(([id,label]) => {
-  const b = document.createElement("button"); b.type="button"; b.className="tchip"; b.dataset.team=id;
-  b.style.setProperty("--c", TCOL[id]); b.setAttribute("aria-pressed","false");
-  b.innerHTML = `<i></i><span></span>`; $("span",b).textContent = label;
-  b.addEventListener("click", () => setTeam(id));
-  return b;
-}));
-
 /* ---------- stage ---------- */
 const visible = i => i===0 || i<=board.stage;
 function applyBoard(){
@@ -447,7 +438,7 @@ setInterval(()=>{ if(board.timer?.running) renderTimer(); }, 1000);
 
 /* ---------- notes ---------- */
 function group(){ byZone.clear(); for(const n of notes){ if(!byZone.has(n.zone)) byZone.set(n.zone,[]); byZone.get(n.zone).push(n); } for(const l of byZone.values()) l.sort((a,b)=>(a.ts||0)-(b.ts||0)||a.id.localeCompare(b.id)); }
-const mine = n => canWrite && (isFacil || mode==="local" || (uid && n.author===uid));
+const mine = n => canWrite && (isAdmin || mode==="local" || (uid && n.author===uid));
 function noteEl(n, votable){
   const d = document.createElement("div"); d.className="note"; d.style.setProperty("--r", rot(n.id)+"deg");
   const t = document.createElement("span"); t.textContent = n.text; d.append(t);
@@ -591,13 +582,13 @@ const chains = {};
 function enqueue(key, fn){ const p=(chains[key]||Promise.resolve()).catch(()=>{}).then(fn); chains[key]=p; p.catch(onErr); return p; }
 function onErr(e){
   const c = e?.code;
-  if(c==="invalid_argument"||c==="not_granted"){ canWrite=false; renderAllZones(); renderVotes(); applyFields(); setRole(); toast("Nie udało się zapisać — masz dostęp tylko do podglądu. Poproś o rolę Współtwórcy."); }
+  if(c==="invalid_argument"||c==="not_granted"){ canWrite=false; isFacil=false; renderAllZones(); renderVotes(); applyFields(); setRole(); toast("Nie udało się zapisać — masz dostęp tylko do podglądu. Poproś o rolę Współtwórcy."); }
   else if(c==="quota_exceeded") toast("Tablica jest pełna — usuńcie część karteczek.");
   else if(c==="resource_exhausted") toast("Za dużo zmian naraz — spróbuj za chwilę.");
   else toast("Nie udało się zapisać zmiany. Sprawdź połączenie.");
 }
 function setBoard(patch){
-  if(!isFacil) return;
+  if(!canWrite){ toast("Masz dostęp tylko do podglądu."); return; }
   board = {...board, ...patch}; applyBoard();
   const body = clone(board);
   enqueue("board/"+team, () => db.doc("board/"+team).set(body));
@@ -677,12 +668,12 @@ function makeLocalDb(){
 const setStatus=(s,t)=>{const p=$("#status");p.dataset.s=s;$("span",p).textContent=t;};
 function setRole(){
   $$(".facil-only").forEach(el=>el.hidden=!isFacil);
-  $("#sprint").disabled = !isFacil;
-  $("#roleNote").textContent = isFacil ? "prowadzisz" : canWrite ? "uczestniczysz" : "podgląd";
+  $("#sprint").disabled = !canWrite;
+  $("#roleNote").textContent = canWrite ? "każdy może prowadzić" : "podgląd";
 }
 let loadT;
 function markLive(s){ if(live||s?.metadata?.fromCache) return; live=true; clearTimeout(loadT);
-  if(mode==="shared") setStatus("live", isFacil?"Na żywo · prowadzisz":canWrite?"Na żywo":"Na żywo · podgląd"); }
+  if(mode==="shared") setStatus("live", canWrite?"Na żywo":"Na żywo · podgląd"); }
 
 function subscribe(){
   while(subs.length) { try { subs.pop()(); } catch {} }
@@ -712,19 +703,19 @@ function subscribe(){
 }
 
 (async () => {
-  let saved = "blue"; try { saved = localStorage.getItem("retro3-team") || "blue"; } catch {}
-  setTeam(saved, {remember:false}); setRole();
+  setTeam(team, {remember:false}); setRole();
   let rdb=null, user=null;
   try { if(window.claude?.use) [rdb,user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); } catch {}
   if(rdb){
     db=rdb; mode="shared";
     uid = (await user?.id?.()) ?? null;
-    isFacil = (await user?.canEdit?.()) ?? false;
+    isAdmin = (await user?.canEdit?.()) ?? false;
     canWrite = (await user?.can?.("data.write")) !== false;
+    isFacil = canWrite;
     setStatus("wait","Łączenie z tablicą…");
     loadT = setTimeout(()=>{ if(!live) setStatus("err","Brak połączenia — dane mogą być nieaktualne"); },10000);
   } else {
-    db=makeLocalDb(); mode="local"; uid="local"; isFacil=true; canWrite=true; live=true;
+    db=makeLocalDb(); mode="local"; uid="local"; isFacil=true; isAdmin=true; canWrite=true; live=true;
     setStatus("local","Tryb lokalny · tylko na tym urządzeniu");
   }
   setRole(); subscribe(); applyBoard(); renderAllZones(); renderVotes(); applyFields();

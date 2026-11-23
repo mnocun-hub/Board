@@ -1,0 +1,725 @@
+<title>Retro __TEAM_LABEL__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap">
+<style>
+/* Layout: six team colors on one board — a quiet paper base, a horizontal track of five
+   panels (start → puls → trzymamy/uwiera → próbujemy → ustalenia), each unlocked in turn.
+   The only strong color on the page is the team's own. */
+:root{
+  --team:#2f6fd6;
+  --bg:#eef0f2; --paper:#ffffff; --paper-2:#f4f6f8; --line:#dde2e8;
+  --ink:#1a2430; --ink-2:#4e5c6b; --ink-3:#808d9b;
+  --note:#fffced; --note-ink:#2a2415; --note-edge:#e8dfbd; --note-shadow:rgba(50,42,20,.3);
+  --good:#2e7d47; --good-bg:#e4f1e5; --bad:#b4442e; --bad-bg:#fae8e3;
+  --focus:#2f6fd6;
+  --sans:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --hand:"Caveat", "Segoe Print", cursive;
+}
+[data-team="blue"]{--team:#2f6fd6}[data-team="grey"]{--team:#64707e}[data-team="amber"]{--team:#c8820a}
+[data-team="yellow"]{--team:#bd9a00}[data-team="cyan"]{--team:#0f8f9e}[data-team="orange"]{--team:#d2591f}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161c; --paper:#182028; --paper-2:#1f2932; --line:#2c3843;
+    --ink:#e8eef4; --ink-2:#abb8c4; --ink-3:#7d8b99;
+    --note:#f3ecc8; --note-ink:#241f0f; --note-edge:#c9c096; --note-shadow:rgba(0,0,0,.55);
+    --good:#8fd3a0; --good-bg:#1b3324; --bad:#f0a192; --bad-bg:#3a1f1a;
+    --focus:#8ab4ff;
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) [data-team="blue"]{--team:#7fb0ff}
+  :root:not([data-theme="light"]) [data-team="grey"]{--team:#a3b2c1}
+  :root:not([data-theme="light"]) [data-team="amber"]{--team:#f0b63c}
+  :root:not([data-theme="light"]) [data-team="yellow"]{--team:#e8cf3f}
+  :root:not([data-theme="light"]) [data-team="cyan"]{--team:#45c8d8}
+  :root:not([data-theme="light"]) [data-team="orange"]{--team:#f5884a}
+}
+:root[data-theme="dark"]{
+  --bg:#10161c; --paper:#182028; --paper-2:#1f2932; --line:#2c3843;
+  --ink:#e8eef4; --ink-2:#abb8c4; --ink-3:#7d8b99;
+  --note:#f3ecc8; --note-ink:#241f0f; --note-edge:#c9c096; --note-shadow:rgba(0,0,0,.55);
+  --good:#8fd3a0; --good-bg:#1b3324; --bad:#f0a192; --bad-bg:#3a1f1a;
+  --focus:#8ab4ff;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] [data-team="blue"]{--team:#7fb0ff}
+:root[data-theme="dark"] [data-team="grey"]{--team:#a3b2c1}
+:root[data-theme="dark"] [data-team="amber"]{--team:#f0b63c}
+:root[data-theme="dark"] [data-team="yellow"]{--team:#e8cf3f}
+:root[data-theme="dark"] [data-team="cyan"]{--team:#45c8d8}
+:root[data-theme="dark"] [data-team="orange"]{--team:#f5884a}
+
+html{height:100%;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- header ---------- */
+.top{background:var(--paper);border-bottom:1px solid var(--line);box-shadow:inset 0 4px 0 var(--team);
+  padding-block:13px 11px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;flex:0 0 auto}
+.brand{min-width:0}
+h1{margin:0;font-size:clamp(19px,2vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+h1 .tn{color:var(--team);font-family:var(--mono);font-size:.62em;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sub{font-size:12.5px;color:var(--ink-2);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sub input{border:0;border-bottom:1px dashed var(--ink-3);background:transparent;width:13ch;padding:0 2px;font-size:12.5px}
+.sub input:disabled{border-bottom-color:transparent}
+.desk{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+.teams{display:flex;gap:5px;flex-wrap:wrap}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+  border-radius:999px;padding:4px 11px 4px 8px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.2}
+.tchip i{width:10px;height:10px;border-radius:50%;background:var(--c);display:block;flex:0 0 auto}
+.tchip:hover{border-color:var(--ink-3)}
+.tchip[aria-pressed="true"]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 0 0 1px var(--c)}
+
+.timer{display:flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 11px}
+.timer .tl{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);max-width:15ch;line-height:1.25}
+.timer .tv{font-family:var(--mono);font-weight:500;font-size:21px;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.timer[data-state="idle"] .tv{color:var(--ink-3)}
+.timer[data-state="warn"] .tv{color:var(--team)}
+.timer[data-state="over"] .tv{color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;line-height:1.1}
+.btn:hover{border-color:var(--ink-3)}
+.btn[aria-pressed="true"]{border-color:var(--team);color:var(--team);background:color-mix(in srgb,var(--team) 10%,transparent)}
+.btn.primary{background:var(--team);border-color:var(--team);color:#121a21}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.sm{padding:4px 8px;font-size:12px}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+.pill[data-s="live"] i{background:#3faa63}.pill[data-s="local"] i{background:#d98e04}.pill[data-s="err"] i{background:#d2503a}
+
+/* ---------- stepper ---------- */
+.stepper{display:flex;gap:6px;overflow-x:auto;padding-block:9px;flex:0 0 auto;border-bottom:1px solid var(--line);
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+  border-radius:999px;padding:4px 12px 4px 4px;font-size:12.5px;font-weight:600;cursor:pointer}
+.chip .cn{font-family:var(--mono);font-size:10.5px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);border:1px solid var(--line)}
+.chip.done .cn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.current{border-color:var(--team);color:var(--ink);box-shadow:0 0 0 1px var(--team)}
+.chip.current .cn{background:var(--team);border-color:var(--team);color:#121a21}
+.chip.locked{border-style:dashed;color:var(--ink-3);background:transparent;cursor:default}
+.chip.locked.peek{cursor:pointer}
+.chip svg{width:11px;height:11px}
+
+/* ---------- track ---------- */
+.track{flex:1 1 auto;min-height:0;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;align-items:stretch;scroll-snap-type:x proximity;
+  padding-block:16px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  scroll-padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.track::after{content:"";flex:0 0 1px}
+.panel{flex:0 0 auto;width:min(var(--w,820px),calc(100vw - 36px));background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;container-type:inline-size}
+.panel.current{border-color:var(--team);box-shadow:0 0 0 1px var(--team), 0 14px 32px -22px rgba(0,0,0,.4)}
+.pbody{padding:0 22px 24px;display:flex;flex-direction:column;gap:16px}
+.phead{position:sticky;top:0;z-index:3;background:var(--paper);padding:18px 0 11px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.badge{font-family:var(--mono);font-size:11px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-2);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.phead h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+.now{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--team);color:#121a21;padding:3px 8px;border-radius:4px;display:none}
+.panel.current .now{display:inline-block}
+.peekbar{display:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--paper-2);border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
+.panel.peeking .peekbar{display:block}
+.panel.peeking{opacity:.8}
+.lede{margin:0;color:var(--ink-2);max-width:72ch}
+.lede b{color:var(--ink)}
+.colhead{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.fine{font-size:12.5px;color:var(--ink-3);margin:0}
+
+.lockface{display:none;height:100%;padding:20px 16px;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start;
+  background:repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--line) 60%,transparent) 10px 11px)}
+.panel.locked{width:172px}
+.panel.locked .pbody{display:none}
+.panel.locked .lockface{display:flex}
+.lockface .ln{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.lockface .lk{width:40px;height:40px;border-radius:11px;border:1.5px dashed var(--ink-3);display:grid;place-items:center;color:var(--ink-3)}
+.lockface .lk svg{width:18px;height:18px}
+.lockface .lt{font-weight:700;color:var(--ink-2);font-size:13.5px;line-height:1.3}
+.lockface .lm{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+
+/* ---------- notes ---------- */
+.zone{display:flex;flex-wrap:wrap;gap:11px;align-content:flex-start;padding:13px;border:1.5px dashed var(--line);border-radius:12px;min-height:120px;background:var(--paper-2)}
+.zone.t-good{background:var(--good-bg);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.zone.t-bad{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.zone.t-team{background:color-mix(in srgb,var(--team) 9%,var(--paper));border-color:color-mix(in srgb,var(--team) 40%,transparent)}
+.zone .empty{font-size:12.5px;color:var(--ink-3);align-self:center}
+.note{position:relative;width:146px;min-height:92px;background:var(--note);color:var(--note-ink);font-family:var(--hand);font-size:19px;line-height:1.18;
+  padding:9px 11px 13px;border-radius:3px 3px 11px 3px;box-shadow:0 0 0 1px var(--note-edge) inset,0 7px 13px -9px var(--note-shadow);
+  transform:rotate(var(--r,0deg));white-space:pre-wrap;overflow-wrap:anywhere;border:0;text-align:left}
+.note.editable{cursor:text}
+.note .x{position:absolute;top:2px;right:2px;border:0;background:transparent;color:var(--note-ink);opacity:0;font-family:var(--mono);font-size:10.5px;padding:2px 5px;border-radius:4px;cursor:pointer}
+.note:hover .x,.note:focus-within .x,.note .x[data-armed]{opacity:.75}
+.note .x[data-armed]{background:rgba(0,0,0,.1);opacity:1}
+.note.editing{transform:none;padding:8px 10px 20px}
+.note textarea{display:block;width:100%;min-height:64px;border:0;background:transparent;resize:none;font-family:var(--hand);font-size:inherit;line-height:1.18;color:var(--note-ink);padding:0;outline:none}
+.note .hint{position:absolute;left:10px;bottom:4px;font-family:var(--mono);font-size:9px;color:var(--note-ink);opacity:.6}
+.add{width:146px;min-height:92px;border:1.5px dashed var(--ink-3);background:transparent;border-radius:6px;color:var(--ink-2);font-family:var(--mono);font-size:11.5px;cursor:pointer;display:grid;place-items:center;opacity:.72}
+.add b{font-size:20px;font-weight:400;line-height:1}
+.add:hover{opacity:1;border-color:var(--ink-2)}
+@media (prefers-reduced-motion: reduce){.note{transform:none}.panel{transition:none}}
+
+/* votable notes (stage 3) */
+.vnote{display:flex;flex-direction:column;gap:0;width:146px}
+.vnote .vbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 2px 0}
+.vbtn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 9px;font-family:var(--mono);font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.vbtn:hover{border-color:var(--team)}
+.vbtn[aria-pressed="true"]{background:var(--team);border-color:var(--team);color:#121a21}
+.vbtn:disabled{opacity:.45;cursor:default}
+.vcount{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.vdot{width:9px;height:9px;border-radius:50%;background:var(--team)}
+.vnum{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.budget{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.budget b{color:var(--team)}
+
+/* ---------- pulse ---------- */
+.pulse{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pnum{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--mono);font-size:13px}
+.plab{font-size:12.5px;color:var(--ink-2);min-height:2.6em;display:flex;align-items:center}
+.pbox{width:100%;min-height:108px;border:1.5px dashed var(--line);border-radius:11px;background:var(--paper-2);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px}
+.pbox:hover{border-color:var(--team)}
+.pbox[aria-pressed="true"]{border-style:solid;border-color:var(--team);background:color-mix(in srgb,var(--team) 10%,var(--paper-2))}
+.pbox:disabled{cursor:default}
+.pdots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.pdot{width:16px;height:16px;border-radius:50%;background:var(--team);opacity:.55}
+.pdot.me{opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.pbox .vl{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.spread{margin:0;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+
+/* ---------- duo ---------- */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.duo>div{display:flex;flex-direction:column;gap:9px;min-width:0}
+.duo h3{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.duo h3 .k{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:4px}
+.duo h3 .k.g{background:var(--good-bg);color:var(--good)}
+.duo h3 .k.b{background:var(--bad-bg);color:var(--bad)}
+.duo p{margin:0;font-size:13px;color:var(--ink-2)}
+.duo .zone{min-height:250px}
+
+/* ---------- actions ---------- */
+.atable{display:grid;gap:8px}
+.arow,.ahead{display:grid;grid-template-columns:minmax(100px,.9fr) minmax(0,2.8fr) minmax(96px,.8fr);gap:8px}
+.arow input{width:100%;min-height:50px;border:1.5px dashed var(--line);border-radius:10px;padding:8px 11px;font-size:14.5px;background:var(--paper-2);outline:none}
+.arow input:focus{border-style:solid;border-color:var(--team)}
+.arow input::placeholder,.field textarea::placeholder{color:var(--ink-3)}
+.arow .warn{grid-column:1/-1;margin:-2px 0 2px;font-family:var(--mono);font-size:11px;color:var(--bad);display:none}
+.arow.incomplete .warn{display:block}
+.field{display:flex;flex-direction:column;gap:6px;background:var(--paper-2);border:1.5px dashed var(--line);border-radius:12px;padding:11px 13px}
+.field label{font-weight:700;font-size:13.5px}
+.field textarea{width:100%;min-height:92px;border:0;background:transparent;resize:vertical;font-size:14.5px;line-height:1.45;outline:none;padding:0}
+.rule{background:var(--paper-2);border-left:3px solid var(--team);border-radius:0 10px 10px 0;padding:11px 14px;font-size:13.5px;margin:0;color:var(--ink-2)}
+.rule b{color:var(--ink)}
+
+/* ---------- start ---------- */
+.howto{display:grid;gap:7px;margin:0;padding:11px 13px;border:1px dashed var(--line);border-radius:11px;font-size:13.5px;color:var(--ink-2);list-style:none}
+.howto li{display:flex;gap:9px;align-items:flex-start}
+.howto .ic{flex:0 0 auto;margin-top:3px}
+.howto .ic.n{width:17px;height:15px;background:var(--note);box-shadow:0 0 0 1px var(--note-edge) inset;border-radius:2px 2px 6px 2px}
+.howto .ic.d{width:12px;height:12px;border-radius:50%;background:var(--team);margin:3px 2px 0}
+.howto .ic.l{width:15px;height:15px;color:var(--ink-3)}
+.plan{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:13.5px}
+.plan li{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
+.plan li:last-child{border-bottom:0}
+.plan .pn,.plan .pm{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+@container (max-width: 620px){
+  .pulse{grid-template-columns:1fr;gap:7px}
+  .pcol{flex-direction:row;text-align:left}
+  .plab{min-height:0;width:10ch;flex:0 0 auto}
+  .pbox{min-height:50px;flex-direction:row;justify-content:flex-start;gap:9px}
+  .duo{grid-template-columns:1fr}
+  .duo .zone{min-height:150px}
+  .arow{grid-template-columns:1fr 1fr}
+  .arow .a-what{grid-column:1/-1}
+  .ahead{display:none}
+}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 15px;border-radius:10px;font-size:13.5px;z-index:50;max-width:calc(100vw - 32px)}
+.modal{position:fixed;inset:0;background:rgba(8,12,16,.5);display:grid;place-items:center;z-index:60;padding:max(16px,env(safe-area-inset-left,0px))}
+.modal>div{background:var(--paper);border-radius:14px;padding:16px;width:min(700px,100%);display:flex;flex-direction:column;gap:9px;max-height:88vh}
+.modal textarea{flex:1;min-height:280px;font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--paper-2);color:var(--ink)}
+.modal .row{display:flex;justify-content:flex-end}
+@media (max-width:760px){.sub,#btnPeek{display:none}.desk{justify-content:flex-start}.pbody{padding:0 15px 20px}}
+</style>
+
+<div class="app" id="app" data-team="__TEAM__">
+  <header class="top">
+    <div class="brand">
+      <h1>Retro <span class="tn" id="teamName">__TEAM_LABEL__</span></h1>
+      <div class="sub">45 minut · trzy ustalenia · sprint <input id="sprint" placeholder="np. S5" maxlength="18" aria-label="Sprint lub okres"> · <span id="roleNote">podgląd</span></div>
+    </div>
+    <div class="desk">
+      <span class="pill" id="status" data-s="wait"><i></i><span>Łączenie…</span></span>
+      <div class="timer" id="timer" hidden data-state="idle">
+        <span class="tl" id="timerLabel"></span><span class="tv" id="timerVal">00:00</span>
+        <span class="controls facil-only" hidden>
+          <button class="btn sm" id="btnTimer" type="button">Start</button>
+          <button class="btn sm" id="btnPlus" type="button">+1</button>
+        </span>
+      </div>
+      <div class="controls">
+        <button class="btn facil-only" id="btnPrev" type="button" hidden>← Cofnij</button>
+        <button class="btn primary facil-only" id="btnNext" type="button" hidden>Dalej →</button>
+        <button class="btn facil-only" id="btnPeek" type="button" aria-pressed="false" hidden>Podgląd ukrytych</button>
+        <button class="btn" id="btnCopy" type="button">Kopiuj wynik</button>
+      </div>
+    </div>
+  </header>
+  <nav class="stepper" id="stepper" aria-label="Etapy retro"></nav>
+  <main class="track" id="track"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+"use strict";
+const TEAMS = [["blue","Blue"],["grey","Grey"],["amber","Amber"],["yellow","Yellow"],["cyan","Cyan"],["orange","Orange"]];
+const TCOL = {blue:"#2f6fd6",grey:"#64707e",amber:"#c8820a",yellow:"#bd9a00",cyan:"#0f8f9e",orange:"#d2591f"};
+const STAGES = [
+  {key:"start",  num:null,title:"Start",            chip:"Start",      min:0, w:560},
+  {key:"pulse",  num:"1", title:"Puls",             chip:"Puls",       min:5, w:760},
+  {key:"keep",   num:"2", title:"Trzymamy · Uwiera",chip:"Trzymamy / Uwiera", min:15, w:900},
+  {key:"try",    num:"3", title:"Co spróbujemy",    chip:"Próbujemy",  min:10, w:840},
+  {key:"deal",   num:"4", title:"Trzy ustalenia",   chip:"Ustalenia",  min:15, w:880},
+];
+const PULSE = ["ciężko","z trudem","znośnie","dobrze","świetnie"];
+const VOTE_BUDGET = 2;
+
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o ?? null));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const rot = id => { let h=0; for(const c of id) h=(h*31+c.charCodeAt(0))|0; return ((Math.abs(h)%7)-3)*0.5; };
+const plK = n => n===1 ? "kropka" : ((n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)) ? "kropki" : "kropek");
+let toastT; const toast = m => { const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3200); };
+
+/* ---------- state ---------- */
+const DEF_BOARD = {stage:0, timer:{running:false,endsAt:0,remaining:null}, sprint:""};
+let team = "__TEAM__", board = clone(DEF_BOARD);
+/* isFacil — może przeklikiwać etapy i timer: każda osoba z prawem zapisu.
+   isAdmin — Edytor/właściciel tablicy: dodatkowo może poprawiać cudze karteczki. */
+let db=null, mode="wait", uid=null, isFacil=false, isAdmin=false, canWrite=true, peek=false, live=false, boardLoaded=false, lastStage=null;
+let notes=[]; const byZone=new Map();
+const allVotes=new Map(); let myVotes={}, votesLoaded=false;
+const fieldDocs={}; let editing=null, editorEl=null; const dirty=new Set();
+const subs=[];
+const getP=(o,p)=>p.split(".").reduce((a,k)=>(a&&typeof a==="object")?a[k]:undefined,o);
+function setP(o,p,v){const k=p.split(".");let a=o;k.slice(0,-1).forEach(s=>{if(!a[s]||typeof a[s]!=="object")a[s]={};a=a[s];});if(v==null)delete a[k.at(-1)];else a[k.at(-1)]=v;}
+
+/* ---------- panels ---------- */
+const track = $("#track");
+const head = i => { const s=STAGES[i]; return `<header class="phead"><span class="badge">${s.num!=null?`${s.num} · ${s.min} min`:"przed startem"}</span><h2>${esc(s.title)}</h2><span class="now">Teraz</span></header><div class="peekbar">Ukryte dla zespołu — widzisz to jako prowadzący</div>`; };
+const zone = (id,cls="") => `<div class="zone ${cls}" data-zone="${id}"></div>`;
+
+const BODY = {
+  start: () => `<header class="phead"><span class="badge">przed startem</span><h2>Zanim zaczniemy</h2><span class="now">Teraz</span></header>
+    <p class="lede">Krótkie retro o tym, <b>jak nam się pracowało</b> — nie o tym, kto co zrobił. Wychodzimy z trzema ustaleniami, każde z imieniem i datą. Nic więcej.</p>
+    <div class="field"><label for="prev">Rozliczenie poprzedniego retro</label><textarea id="prev" data-field="checkin/${"{TEAM}"}:text" maxlength="1200" placeholder="Co ustaliliśmy ostatnio i co z tego zadziałało? Wpisujemy razem, 3 minuty."></textarea></div>
+    <ul class="howto">
+      <li><span class="ic n"></span><span><b>Karteczki</b> dodajesz przyciskiem „+”. Enter zapisuje, Shift+Enter to nowa linia. Swoją możesz poprawić albo usunąć.</span></li>
+      <li><span class="ic d"></span><span><b>Kropki</b> stawiasz kliknięciem. W Pulsie jedna na osobę, w „Co spróbujemy” dwie.</span></li>
+      <li><span class="ic l">${LOCK}</span><span><b>Kolejne etapy</b> są zamknięte, dopóki ktoś nie kliknie „Dalej”. Może to zrobić każdy z zespołu — tablica przewinie się wtedy wszystkim.</span></li>
+    </ul>
+    <div class="colhead">Przebieg (45 min)</div>
+    <ol class="plan">${STAGES.slice(1).map(s=>`<li><span class="pn">${s.num}</span><span>${esc(s.title)}</span><span class="pm">${s.min} min</span></li>`).join("")}</ol>
+    <p class="fine">To tablica tylko zespołu __TEAM_LABEL__ — każdy zespół ma własny link i nie widzi cudzych karteczek. Prowadzić może każdy: przyciski „Dalej” i timer działają dla wszystkich, więc nie trzeba czekać na jedną osobę.</p>`,
+
+  pulse: () => `${head(1)}<p class="lede">Jedna kropka na osobę: <b>jak nam się pracowało w tym sprincie</b>. Rozrzut jest ciekawszy niż średnia — jeśli kropki są na obu końcach, zaczynamy od tego.</p>
+    <div class="pulse">${PULSE.map((l,k)=>`<div class="pcol"><span class="pnum">${k+1}</span><span class="plab">${esc(l)}</span><button type="button" class="pbox" data-pulse="${k+1}" aria-label="Postaw kropkę: ${k+1}, ${esc(l)}"><span class="pdots"></span><span class="vl">moja kropka</span></button></div>`).join("")}</div>
+    <p class="spread" id="spread"></p>`,
+
+  keep: () => `${head(2)}<p class="lede">Piszemy równolegle, po cichu — <b>7 minut</b>. Potem każdy czyta swoje na głos, bez dyskusji. Dyskusja jest w następnym etapie.</p>
+    <div class="duo">
+      <div><h3><span class="k g">trzymamy</span> Co działa i chcemy to zachować</h3><p>Rzeczy, które warto obronić, gdy zrobi się gorąco.</p>${zone("keep","t-good")}</div>
+      <div><h3><span class="k b">uwiera</span> Co nas spowalnia albo męczy</h3><p>Konkret, nie ogólnik: co dokładnie i kiedy zabolało.</p>${zone("hurt","t-bad")}</div>
+    </div>`,
+
+  try: () => `${head(3)}<p class="lede">Na każde „uwiera” piszemy pomysł, co z tym zrobić. Potem <b>każdy ma ${VOTE_BUDGET} kropki</b> — rozdaje je na pomysły, które chce wziąć na następny sprint.</p>
+    <p class="budget">Twoje kropki: <b id="left">${VOTE_BUDGET}</b> z ${VOTE_BUDGET}</p>
+    ${zone("try","t-team")}
+    <p class="fine">Trzy pomysły z największą liczbą kropek przenosimy do ustaleń. Reszta zostaje na tablicy do następnego razu.</p>`,
+
+  deal: () => `${head(4)}<p class="lede">Maksymalnie <b>trzy</b> zmiany. Każda z imieniem i datą — bez tego ustalenie nie przeżywa do następnego retro.</p>
+    <div class="atable">
+      <div class="ahead"><span class="colhead">Kto</span><span class="colhead">Co zmieniamy</span><span class="colhead">Do kiedy</span></div>
+      ${["r1","r2","r3"].map((r,k)=>`<div class="arow" data-row="${r}">
+        <input class="a-who" data-field="actions/${"{TEAM}"}-${r}:who" maxlength="60" placeholder="imię" aria-label="Ustalenie ${k+1}: kto">
+        <input class="a-what" data-field="actions/${"{TEAM}"}-${r}:what" maxlength="240" placeholder="jedna konkretna zmiana" aria-label="Ustalenie ${k+1}: co zmieniamy">
+        <input class="a-when" data-field="actions/${"{TEAM}"}-${r}:when" maxlength="40" placeholder="data" aria-label="Ustalenie ${k+1}: do kiedy">
+        <p class="warn">Brakuje imienia albo daty — to ustalenie nie przeżyje.</p></div>`).join("")}
+    </div>
+    <p class="rule"><b>Zasada:</b> następne retro zaczynamy od rozliczenia tych trzech wierszy. Nic poza nimi nie jest zobowiązaniem zespołu.</p>`,
+};
+
+const panels = STAGES.map((s,i) => {
+  const el = document.createElement("section");
+  el.className="panel"; el.style.setProperty("--w", s.w+"px");
+  el.setAttribute("aria-label", s.num!=null ? `Etap ${s.num}: ${s.title}` : s.title);
+  el.innerHTML = `<div class="lockface"><span class="ln">Etap ${s.num ?? ""}</span><span class="lk">${LOCK}</span><span class="lt">Odkryje się, gdy przejdziemy dalej</span><span class="lm">${s.min} min</span></div><div class="pbody">${BODY[s.key]()}</div>`;
+  track.append(el); return el;
+});
+/* data-field paths carry the team id; refresh them whenever the team changes */
+function retargetFields(){
+  $$("[data-field]", track).forEach(el => {
+    if(!el.dataset.ftpl) el.dataset.ftpl = el.dataset.field;
+    el.dataset.field = el.dataset.ftpl.replace("{TEAM}", team);
+  });
+}
+
+/* ---------- team ---------- */
+function setTeam(t, {remember=true}={}){
+  if (!TCOL[t]) t = "blue";
+  team = t; $("#app").dataset.team = t;
+  $("#teamName").textContent = TEAMS.find(x=>x[0]===t)[1];
+  retargetFields();
+  board = clone(DEF_BOARD); boardLoaded = false; lastStage = null;
+  notes = []; byZone.clear(); editing = null; editorEl = null;
+  applyBoard(); renderAllZones(); renderVotes(); applyFields();
+  if (db) subscribe();
+}
+/* ---------- stage ---------- */
+const visible = i => i===0 || i<=board.stage;
+function applyBoard(){
+  const stage = Math.min(Math.max(0, board.stage|0), STAGES.length-1);
+  panels.forEach((p,i) => {
+    const vis = visible(i), showPeek = !vis && isFacil && peek;
+    p.classList.toggle("locked", !vis && !showPeek);
+    p.classList.toggle("peeking", showPeek);
+    p.classList.toggle("current", i===stage && vis);
+  });
+  const nav = $("#stepper");
+  nav.replaceChildren(...STAGES.map((s,i) => {
+    const b = document.createElement("button"); b.type="button";
+    const vis = visible(i);
+    b.className = "chip" + (i===stage && vis ? " current" : vis && i<stage ? " done" : "") + (!vis ? " locked" : "") + (!vis && isFacil ? " peek" : "");
+    b.innerHTML = `<span class="cn">${s.num ?? "·"}</span><span class="ct"></span>${!vis?LOCK:""}`;
+    $(".ct",b).textContent = (vis||isFacil) ? s.chip : "ukryty";
+    b.setAttribute("aria-label", (s.num!=null?`Etap ${s.num}: `:"")+((vis||isFacil)?s.title:"ukryty")+(vis?"":" (zamknięty)"));
+    if (vis || isFacil) b.addEventListener("click", () => { if(!vis && isFacil && !peek){ peek=true; applyBoard(); } scrollTo(i); });
+    else b.tabIndex = -1;
+    return b;
+  }));
+  const sp = $("#sprint"); if (document.activeElement !== sp) sp.value = board.sprint || "";
+  $("#btnNext").disabled = stage >= STAGES.length-1;
+  $("#btnNext").textContent = stage >= STAGES.length-1 ? "Koniec retro" : (stage===0 ? `Zaczynamy: ${STAGES[1].chip} →` : `Dalej: ${STAGES[stage+1].chip} →`);
+  $("#btnPrev").disabled = stage <= 0;
+  $("#btnPeek").setAttribute("aria-pressed", String(peek));
+  renderTimer();
+  if (!boardLoaded && mode !== "local") return;
+  if (lastStage === null){ requestAnimationFrame(() => scrollTo(stage, true)); setTimeout(() => scrollTo(stage, true), 360); }
+  else if (stage !== lastStage){ scrollTo(stage); setTimeout(() => scrollTo(stage, true), 420); if (stage>lastStage && !isFacil) toast(`Przechodzimy do: ${STAGES[stage].title}`); }
+  lastStage = stage;
+}
+function scrollTo(i, instant){
+  const p = panels[i]; if(!p) return;
+  const pad = parseFloat(getComputedStyle(track).paddingLeft) || 18;
+  track.scrollTo({left: Math.max(0, p.offsetLeft-pad), behavior:(instant||reduced)?"auto":"smooth"});
+  $("#stepper").children[i]?.scrollIntoView?.({inline:"nearest",block:"nearest"});
+}
+
+/* ---------- timer ---------- */
+const timerMs = () => { const t=board.timer||{}; return t.running ? t.endsAt-Date.now() : (t.remaining!=null ? t.remaining : (STAGES[board.stage]?.min||0)*60000); };
+function renderTimer(){
+  const st = STAGES[board.stage]||STAGES[0], box = $("#timer");
+  if (!st.min || !visible(board.stage)){ box.hidden = true; return; }
+  box.hidden = false;
+  const s = Math.ceil(timerMs()/1000), a = Math.max(0,s);
+  $("#timerVal").textContent = (s<=0 && board.timer?.running) ? "Czas!" : `${String(Math.floor(a/60)).padStart(2,"0")}:${String(a%60).padStart(2,"0")}`;
+  box.dataset.state = !board.timer?.running ? "idle" : s<=0 ? "over" : s<=60 ? "warn" : "run";
+  $("#timerLabel").textContent = `Etap ${st.num} · ${st.chip}`;
+  $("#btnTimer").textContent = board.timer?.running ? "Pauza" : "Start";
+}
+setInterval(()=>{ if(board.timer?.running) renderTimer(); }, 1000);
+
+/* ---------- notes ---------- */
+function group(){ byZone.clear(); for(const n of notes){ if(!byZone.has(n.zone)) byZone.set(n.zone,[]); byZone.get(n.zone).push(n); } for(const l of byZone.values()) l.sort((a,b)=>(a.ts||0)-(b.ts||0)||a.id.localeCompare(b.id)); }
+const mine = n => canWrite && (isAdmin || mode==="local" || (uid && n.author===uid));
+function noteEl(n, votable){
+  const d = document.createElement("div"); d.className="note"; d.style.setProperty("--r", rot(n.id)+"deg");
+  const t = document.createElement("span"); t.textContent = n.text; d.append(t);
+  if (mine(n)){
+    d.classList.add("editable"); d.tabIndex=0; d.setAttribute("role","button"); d.title="Kliknij, żeby poprawić";
+    d.setAttribute("aria-label","Karteczka: "+n.text+". Kliknij, żeby poprawić");
+    d.addEventListener("click", e => { if(!e.target.closest(".x")) startEdit(n.zone,n.id); });
+    d.addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ")&&e.target===d){e.preventDefault();startEdit(n.zone,n.id);} });
+    const x = document.createElement("button"); x.type="button"; x.className="x"; x.textContent="✕"; x.setAttribute("aria-label","Usuń karteczkę");
+    let armT;
+    x.addEventListener("click", e => {
+      e.stopPropagation();
+      if(!x.dataset.armed){ x.dataset.armed="1"; x.textContent="usuń?"; armT=setTimeout(()=>{delete x.dataset.armed;x.textContent="✕";},2600); return; }
+      clearTimeout(armT);
+      notes = notes.filter(m=>m.id!==n.id); group(); renderZone(n.zone);
+      enqueue("notes/"+n.id, () => db.doc("notes/"+n.id).delete());
+    });
+    d.append(x);
+  }
+  if (!votable) return d;
+  const wrap = document.createElement("div"); wrap.className="vnote"; wrap.append(d);
+  const bar = document.createElement("div"); bar.className="vbar";
+  const b = document.createElement("button"); b.type="button"; b.className="vbtn";
+  const voted = !!getP(myVotes, `${team}.picks.${n.id}`);
+  const count = [...allVotes.values()].filter(v => getP(v, `${team}.picks.${n.id}`)).length;
+  b.setAttribute("aria-pressed", String(voted));
+  b.disabled = !canWrite || !uid || (!voted && myPicks().length >= VOTE_BUDGET);
+  b.innerHTML = `<span class="vdot" style="background:currentColor"></span><span>${voted?"moja":"kropka"}</span>`;
+  b.setAttribute("aria-label", `${voted?"Zabierz kropkę z":"Postaw kropkę na"}: ${n.text}`);
+  b.addEventListener("click", () => votePick(n.id));
+  const c = document.createElement("span"); c.className="vcount";
+  c.innerHTML = count ? Array.from({length:Math.min(count,6)},()=>'<span class="vdot"></span>').join("") + (count>6?`<span class="vnum">+${count-6}</span>`:"") : '<span class="vnum">—</span>';
+  c.setAttribute("aria-label", `${count} ${plK(count)}`);
+  bar.append(b,c); wrap.append(bar);
+  return wrap;
+}
+function addBtn(z){ const b=document.createElement("button"); b.type="button"; b.className="add"; b.innerHTML="<b>+</b>"; b.setAttribute("aria-label","Dodaj karteczkę"); b.addEventListener("click",()=>startEdit(z,null)); return b; }
+function buildEditor(text){
+  const d=document.createElement("div"); d.className="note editing";
+  const ta=document.createElement("textarea"); ta.maxLength=240; ta.value=text; ta.setAttribute("aria-label","Treść karteczki");
+  const h=document.createElement("span"); h.className="hint"; h.textContent="Enter — zapisz · Esc";
+  ta.addEventListener("keydown", e => { if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();commitEdit();} else if(e.key==="Escape"){e.preventDefault();cancelEdit();} });
+  ta.addEventListener("blur", () => { if(editorEl===d) commitEdit(); });
+  d.append(ta,h); return d;
+}
+function startEdit(z,id){
+  if(!canWrite){ toast("Masz dostęp tylko do podglądu."); return; }
+  if(editing) commitEdit();
+  const n = id ? notes.find(m=>m.id===id) : null;
+  editing = {zone:z,id,old:n?.text||""}; editorEl = buildEditor(n?.text||"");
+  renderZone(z,true); const ta=$("textarea",editorEl); ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length);
+}
+function cancelEdit(){ if(!editing)return; const z=editing.zone; editing=null; editorEl=null; renderZone(z,true); }
+function commitEdit(){
+  if(!editing) return;
+  const {zone:z,id,old}=editing, text=$("textarea",editorEl).value.trim();
+  editing=null; editorEl=null;
+  if(text){
+    if(id){ if(text!==old){ const n=notes.find(m=>m.id===id); if(n) n.text=text; enqueue("notes/"+id, ()=>db.doc("notes/"+id).update({text})); } }
+    else { const ref=db.collection("notes").doc(); const n={team,zone:z,text,author:uid||"anon",ts:Date.now()};
+      notes.push({id:ref.id,...n}); group(); enqueue(ref.path, ()=>ref.set(n)); }
+  }
+  renderZone(z,true);
+}
+function renderZone(z,force){
+  const el = track.querySelector(`[data-zone="${z}"]`); if(!el) return;
+  if(editing && editing.zone===z && !force){ dirty.add(z); return; }
+  dirty.delete(z);
+  const votable = z==="try", list = byZone.get(z)||[], kids=[];
+  for(const n of list) kids.push(editing&&editing.id===n.id ? editorEl : noteEl(n,votable));
+  if(editing && editing.zone===z && !editing.id) kids.push(editorEl);
+  else if(canWrite && mode!=="wait") kids.push(addBtn(z));
+  if(!kids.length){ const e=document.createElement("span"); e.className="empty"; e.textContent="Jeszcze pusto."; kids.push(e); }
+  el.replaceChildren(...kids);
+}
+const renderAllZones = () => $$("[data-zone]",track).forEach(el=>renderZone(el.dataset.zone));
+
+/* ---------- votes ---------- */
+const myPicks = () => Object.keys(getP(myVotes, team+".picks") || {});
+function renderVotes(){
+  const pulses = [...allVotes.values()].map(v=>+getP(v,team+".pulse")).filter(Boolean);
+  $$("[data-pulse]",track).forEach(b => {
+    const val = b.dataset.pulse, isMine = String(getP(myVotes,team+".pulse"))===val;
+    const others = [...allVotes.entries()].filter(([id,v]) => id!==uid && String(getP(v,team+".pulse"))===val).length;
+    b.setAttribute("aria-pressed", String(isMine));
+    b.disabled = !canWrite || !uid;
+    const dots = (isMine?'<span class="pdot me"></span>':"") + Array.from({length:Math.min(others,9)},()=>'<span class="pdot"></span>').join("") + (others>9?`<span class="vnum">+${others-9}</span>`:"");
+    $(".pdots",b).innerHTML = dots;
+  });
+  const sp = $("#spread");
+  if (sp) sp.textContent = !pulses.length ? "Jeszcze nikt nie postawił kropki."
+    : `${pulses.length} ${plK(pulses.length)} · rozrzut ${Math.min(...pulses)===Math.max(...pulses)?Math.min(...pulses):Math.min(...pulses)+"–"+Math.max(...pulses)}`
+      + (Math.max(...pulses)-Math.min(...pulses)>=2 ? " · zacznijmy od skrajnych" : "");
+  const left = $("#left"); if (left) left.textContent = Math.max(0, VOTE_BUDGET - myPicks().length);
+  renderZone("try");
+}
+function pushVotes(){ const snap = clone(myVotes); allVotes.set(uid, clone(myVotes)); enqueue("votes/"+uid, () => db.doc("votes/"+uid).set(snap)); }
+function votePulse(val){
+  if(!uid){ toast("Kropki może stawiać tylko zalogowana osoba."); return; }
+  if(!canWrite){ toast("Masz dostęp tylko do podglądu."); return; }
+  setP(myVotes, team+".pulse", String(getP(myVotes,team+".pulse"))===val ? null : val);
+  pushVotes(); renderVotes();
+}
+function votePick(id){
+  if(!uid || !canWrite){ toast("Kropki może stawiać tylko zalogowana osoba z dostępem do edycji."); return; }
+  const has = !!getP(myVotes, `${team}.picks.${id}`);
+  if(!has && myPicks().length >= VOTE_BUDGET){ toast(`Masz tylko ${VOTE_BUDGET} kropki — zabierz jedną, żeby dać ją gdzie indziej.`); return; }
+  setP(myVotes, `${team}.picks.${id}`, has ? null : 1);
+  pushVotes(); renderVotes();
+}
+track.addEventListener("click", e => { const b=e.target.closest("[data-pulse]"); if(b && !b.disabled) votePulse(b.dataset.pulse); });
+
+/* ---------- shared text fields ---------- */
+const pend = new Map();
+function schedule(path,key,val){ const k=path+":"+key, p=pend.get(k)||{}; clearTimeout(p.t); p.v=val; p.t=setTimeout(()=>flush(path,key),700); pend.set(k,p); }
+function flush(path,key){
+  const k=path+":"+key, p=pend.get(k); if(!p) return; clearTimeout(p.t); pend.delete(k);
+  const existed = !!fieldDocs[path]; fieldDocs[path] = {...(fieldDocs[path]||{}), [key]:p.v};
+  const body = clone(fieldDocs[path]);
+  enqueue(path, async () => {
+    const ref = db.doc(path);
+    if(existed){ try { await ref.update({[key]:p.v}); return; } catch(e){ if(e?.code!=="invalid_argument") throw e; } }
+    await ref.set(body);
+  });
+}
+function applyFields(){
+  $$("[data-field]",track).forEach(el => {
+    const [path,key] = el.dataset.field.split(":");
+    if(document.activeElement!==el && !pend.has(path+":"+key)) el.value = fieldDocs[path]?.[key] || "";
+    el.disabled = !canWrite || mode==="wait";
+  });
+  $$(".arow",track).forEach(r => { const v=f=>$(".a-"+f,r).value.trim(); r.classList.toggle("incomplete", !!v("what") && (!v("who")||!v("when"))); });
+}
+$$("[data-field]",track).forEach(el => {
+  el.addEventListener("input", () => { const [p,k]=el.dataset.field.split(":"); schedule(p,k,el.value); applyFields(); });
+  el.addEventListener("blur", () => { const [p,k]=el.dataset.field.split(":"); flush(p,k); });
+});
+
+/* ---------- writes ---------- */
+const chains = {};
+function enqueue(key, fn){ const p=(chains[key]||Promise.resolve()).catch(()=>{}).then(fn); chains[key]=p; p.catch(onErr); return p; }
+function onErr(e){
+  const c = e?.code;
+  if(c==="invalid_argument"||c==="not_granted"){ canWrite=false; isFacil=false; renderAllZones(); renderVotes(); applyFields(); setRole(); toast("Nie udało się zapisać — masz dostęp tylko do podglądu. Poproś o rolę Współtwórcy."); }
+  else if(c==="quota_exceeded") toast("Tablica jest pełna — usuńcie część karteczek.");
+  else if(c==="resource_exhausted") toast("Za dużo zmian naraz — spróbuj za chwilę.");
+  else toast("Nie udało się zapisać zmiany. Sprawdź połączenie.");
+}
+function setBoard(patch){
+  if(!canWrite){ toast("Masz dostęp tylko do podglądu."); return; }
+  board = {...board, ...patch}; applyBoard();
+  const body = clone(board);
+  enqueue("board/"+team, () => db.doc("board/"+team).set(body));
+}
+$("#btnNext").addEventListener("click", () => { const n=Math.min(board.stage+1,STAGES.length-1); setBoard({stage:n,timer:{running:false,endsAt:0,remaining:STAGES[n].min*60000}}); });
+$("#btnPrev").addEventListener("click", () => { const p=Math.max(board.stage-1,0); setBoard({stage:p,timer:{running:false,endsAt:0,remaining:STAGES[p].min*60000}}); });
+$("#btnTimer").addEventListener("click", () => { const ms=timerMs(); board.timer?.running ? setBoard({timer:{running:false,endsAt:0,remaining:Math.max(0,ms)}}) : setBoard({timer:{running:true,endsAt:Date.now()+Math.max(ms,1000),remaining:null}}); });
+$("#btnPlus").addEventListener("click", () => { const t=board.timer||{}; t.running ? setBoard({timer:{...t,endsAt:Math.max(t.endsAt,Date.now())+60000}}) : setBoard({timer:{running:false,endsAt:0,remaining:Math.max(0,timerMs())+60000}}); });
+$("#btnPeek").addEventListener("click", () => { peek=!peek; applyBoard(); });
+$("#sprint").addEventListener("change", e => setBoard({sprint:e.target.value.trim()}));
+document.addEventListener("keydown", e => {
+  if(e.target.closest("input,textarea,[contenteditable]")||e.altKey||e.metaKey||e.ctrlKey) return;
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return;
+  const pad = parseFloat(getComputedStyle(track).paddingLeft)||18;
+  const cur = panels.findIndex(p => p.offsetLeft-pad >= track.scrollLeft-4);
+  const order = panels.map((p,i)=>i).filter(i => visible(i)||(isFacil&&peek));
+  const pos = order.findIndex(i => i >= Math.max(0,cur));
+  const t = e.key==="ArrowRight" ? order[Math.min(order.length-1,pos+1)] : order[Math.max(0,pos-1)];
+  if(t!=null){ e.preventDefault(); scrollTo(t); }
+});
+
+/* ---------- summary ---------- */
+function summary(){
+  const L=[], ns=z=>(byZone.get(z)||[]).map(n=>"- "+n.text.replace(/\n+/g," / "));
+  const name = TEAMS.find(t=>t[0]===team)[1];
+  L.push(`# Retro ${name}${board.sprint?" · "+board.sprint:""}`, "");
+  const prev = fieldDocs["checkin/"+team]?.text;
+  if(prev) L.push("## Z poprzedniego retro", prev, "");
+  const p = [...allVotes.values()].map(v=>+getP(v,team+".pulse")).filter(Boolean);
+  L.push("## 1 · Puls", p.length ? PULSE.map((l,k)=>`${k+1} ${l}: ${p.filter(x=>x===k+1).length}`).join(" · ") : "brak kropek", "");
+  L.push("## 2 · Trzymamy", ...(ns("keep").length?ns("keep"):["- (brak)"]), "", "## 2 · Uwiera", ...(ns("hurt").length?ns("hurt"):["- (brak)"]), "");
+  L.push("## 3 · Co spróbujemy (wg kropek)");
+  const tr = (byZone.get("try")||[]).map(n => ({t:n.text, c:[...allVotes.values()].filter(v=>getP(v,`${team}.picks.${n.id}`)).length}))
+    .sort((a,b)=>b.c-a.c);
+  L.push(...(tr.length ? tr.map(x=>`- [${x.c}] ${x.t.replace(/\n+/g," / ")}`) : ["- (brak)"]), "");
+  L.push("## 4 · Trzy ustalenia", "| Kto | Co zmieniamy | Do kiedy |", "|---|---|---|");
+  ["r1","r2","r3"].forEach(r => { const a=fieldDocs[`actions/${team}-${r}`]||{}; if(a.what||a.who) L.push(`| ${a.who||"?"} | ${a.what||""} | ${a.when||"?"} |`); });
+  return L.join("\n");
+}
+$("#btnCopy").addEventListener("click", () => {
+  const text = summary();
+  const fb = () => {
+    const m=document.createElement("div"); m.className="modal";
+    m.innerHTML = `<div role="dialog" aria-label="Wynik retro"><b>Wynik retro (Markdown)</b><span class="fine">Zaznacz i skopiuj.</span><textarea readonly></textarea><div class="row"><button class="btn" type="button">Zamknij</button></div></div>`;
+    $("textarea",m).value=text; $("button",m).addEventListener("click",()=>m.remove());
+    m.addEventListener("click",e=>{if(e.target===m)m.remove();});
+    document.body.append(m); $("textarea",m).select();
+  };
+  try { navigator.clipboard.writeText(text).then(()=>toast("Skopiowano wynik w Markdown."), fb); } catch { fb(); }
+});
+
+/* ---------- local fallback ---------- */
+function makeLocalDb(){
+  const KEY="retro3-local-v1"; let data={};
+  try { data = JSON.parse(localStorage.getItem(KEY)||"{}")||{}; } catch {}
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch{} };
+  const dL=new Map(), cL=new Map(), meta={fromCache:false,hasPendingWrites:false};
+  const colOf=p=>p.split("/").slice(0,-1).join("/");
+  const sDoc=p=>({id:p.split("/").pop(),exists:p in data,data:()=>data[p]?clone(data[p]):undefined,metadata:meta});
+  const sCol=c=>{const docs=Object.keys(data).filter(p=>colOf(p)===c).sort().map(sDoc);return{docs,size:docs.length,empty:!docs.length,metadata:meta,docChanges:()=>[]};};
+  const notify=p=>{(dL.get(p)||new Set()).forEach(f=>f(sDoc(p)));const c=colOf(p);(cL.get(c)||new Set()).forEach(f=>f(sCol(c)));};
+  const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+  const sub=(m,k,fn,snap)=>{if(!m.has(k))m.set(k,new Set());m.get(k).add(fn);setTimeout(()=>fn(snap()),0);return()=>m.get(k).delete(fn);};
+  const doc=p=>({id:p.split("/").pop(),path:p,
+    async get(){return sDoc(p);},
+    async set(d){data[p]=clone(d);save();notify(p);},
+    async update(d){if(!(p in data))throw{code:"invalid_argument",message:"missing"};data[p]={...data[p],...clone(d)};save();notify(p);},
+    async delete(){delete data[p];save();notify(p);},
+    onSnapshot(n){return sub(dL,p,n,()=>sDoc(p));}});
+  const collection=c=>({path:c,doc:id=>doc(c+"/"+(id||rid())),
+    async add(d){const r=doc(c+"/"+rid());await r.set(d);return r;},
+    onSnapshot(n){return sub(cL,c,n,()=>sCol(c));}});
+  return {doc,collection};
+}
+
+/* ---------- boot ---------- */
+const setStatus=(s,t)=>{const p=$("#status");p.dataset.s=s;$("span",p).textContent=t;};
+function setRole(){
+  $$(".facil-only").forEach(el=>el.hidden=!isFacil);
+  $("#sprint").disabled = !canWrite;
+  $("#roleNote").textContent = canWrite ? "każdy może prowadzić" : "podgląd";
+}
+let loadT;
+function markLive(s){ if(live||s?.metadata?.fromCache) return; live=true; clearTimeout(loadT);
+  if(mode==="shared") setStatus("live", canWrite?"Na żywo":"Na żywo · podgląd"); }
+
+function subscribe(){
+  while(subs.length) { try { subs.pop()(); } catch {} }
+  const onE = e => { if(e?.code==="revoked"){ canWrite=false; setRole(); setStatus("err","Dostęp wygasł"); } else setStatus("err","Brak połączenia z tablicą"); clearTimeout(loadT); };
+  subs.push(db.doc("board/"+team).onSnapshot(s => {
+    markLive(s);
+    board = s.exists ? {...clone(DEF_BOARD), ...clone(s.data())} : clone(DEF_BOARD);
+    boardLoaded = true; applyBoard();
+  }, onE));
+  subs.push(db.collection("notes").onSnapshot(q => {
+    markLive(q);
+    notes = q.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.team===team && n.zone && typeof n.text==="string");
+    group(); renderAllZones(); renderVotes();
+  }, onE));
+  subs.push(db.collection("votes").onSnapshot(q => {
+    markLive(q);
+    allVotes.clear(); q.docs.forEach(d=>allVotes.set(d.id, clone(d.data())));
+    if(uid){
+      if(!votesLoaded && !q.metadata?.fromCache){ myVotes = clone(allVotes.get(uid)||{}); votesLoaded = true; }
+      else if(!votesLoaded) myVotes = clone(allVotes.get(uid)||{});
+      allVotes.set(uid, clone(myVotes));
+    }
+    renderVotes();
+  }, onE));
+  subs.push(db.collection("checkin").onSnapshot(q => { markLive(q); q.docs.forEach(d=>fieldDocs["checkin/"+d.id]=clone(d.data())); applyFields(); }, onE));
+  subs.push(db.collection("actions").onSnapshot(q => { markLive(q); q.docs.forEach(d=>fieldDocs["actions/"+d.id]=clone(d.data())); applyFields(); }, onE));
+}
+
+(async () => {
+  setTeam(team, {remember:false}); setRole();
+  let rdb=null, user=null;
+  try { if(window.claude?.use) [rdb,user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); } catch {}
+  if(rdb){
+    db=rdb; mode="shared";
+    uid = (await user?.id?.()) ?? null;
+    isAdmin = (await user?.canEdit?.()) ?? false;
+    canWrite = (await user?.can?.("data.write")) !== false;
+    isFacil = canWrite;
+    setStatus("wait","Łączenie z tablicą…");
+    loadT = setTimeout(()=>{ if(!live) setStatus("err","Brak połączenia — dane mogą być nieaktualne"); },10000);
+  } else {
+    db=makeLocalDb(); mode="local"; uid="local"; isFacil=true; isAdmin=true; canWrite=true; live=true;
+    setStatus("local","Tryb lokalny · tylko na tym urządzeniu");
+  }
+  setRole(); subscribe(); applyBoard(); renderAllZones(); renderVotes(); applyFields();
+})();
+document.addEventListener("focusout", () => setTimeout(()=>{ if(!editing) [...dirty].forEach(z=>renderZone(z)); },0));
+})();
+</script>
