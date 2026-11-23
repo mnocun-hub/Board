@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Retro Cyan — plansza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Statyczna plansza do wyrenderowania jako PNG (mural/retro-cyan.png).
+   Stała szerokość 1840 px — to nie jest strona responsywna, tylko źródło obrazka. */
+:root{
+  --team:#0f8f9e;
+  --bg:#eef0f2; --paper:#fff; --paper-2:#f4f6f8; --line:#dde2e8;
+  --ink:#1a2430; --ink-2:#4e5c6b; --ink-3:#808d9b;
+  --note:#fffced; --note-edge:#e8dfbd;
+  --good:#2e7d47; --good-bg:#e4f1e5; --bad:#b4442e; --bad-bg:#fae8e3;
+  --sans:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1840px;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.sheet{padding:40px 44px 36px;display:flex;flex-direction:column;gap:22px}
+
+.top{background:var(--paper);border-radius:16px;border:1px solid var(--line);box-shadow:inset 0 5px 0 var(--team);
+  padding:26px 32px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:36px}
+h1{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.05;display:flex;align-items:baseline;gap:14px}
+h1 .tn{color:var(--team);font-family:var(--mono);font-size:.5em;font-weight:600;letter-spacing:.16em}
+.sub{color:var(--ink-2);font-size:19px;margin-top:8px;max-width:88ch}
+.sub b{color:var(--ink)}
+.fill{display:inline-block;border-bottom:2px dashed var(--ink-3);min-width:150px}
+.agenda{display:flex;gap:10px;flex:0 0 auto}
+.ag{background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:9px 15px;text-align:center;min-width:112px}
+.ag b{display:block;font-size:15px;font-weight:700;white-space:nowrap}
+.ag span{font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+
+.row{display:grid;gap:22px}
+.row.a{grid-template-columns:1fr 1.32fr}
+.row.b{grid-template-columns:1.1fr 1fr}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px 26px;display:flex;flex-direction:column;gap:14px}
+.ch{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:14px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-2);padding:4px 11px;border-radius:999px;white-space:nowrap}
+h2{font-size:27px;font-weight:800;letter-spacing:-.015em}
+.q{color:var(--ink-2);font-size:17px}
+.q b{color:var(--ink)}
+
+.pulse{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:2px}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pnum{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--mono);font-size:16px}
+.plab{font-size:15px;color:var(--ink-2);text-align:center;min-height:2.5em}
+.pbox{width:100%;height:118px;border:2px dashed var(--line);border-radius:12px;background:var(--paper-2);display:grid;place-items:center}
+.pbox span{font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.07em;text-transform:uppercase}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{display:flex;flex-direction:column;gap:10px}
+.k{font-family:var(--mono);font-size:13px;padding:3px 9px;border-radius:5px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.k.g{background:var(--good-bg);color:var(--good)}
+.k.b{background:var(--bad-bg);color:var(--bad)}
+h3{font-size:19px;font-weight:700}
+.zone{border:2px dashed var(--line);border-radius:13px;padding:16px;display:flex;flex-wrap:wrap;gap:13px;align-content:flex-start;flex:1}
+.zone.g{background:var(--good-bg);border-color:rgba(46,125,71,.4)}
+.zone.b{background:var(--bad-bg);border-color:rgba(180,68,46,.4)}
+.zone.t{background:#e6f4f6;border-color:rgba(15,143,158,.4)}
+/* Puste sloty, nie gotowe karteczki — plansza jest tłem, na które zespół kładzie własne karteczki. */
+.note{width:152px;height:100px;border:2px dashed rgba(26,36,48,.2);background:rgba(255,255,255,.5);border-radius:3px 3px 12px 3px}
+.vote{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:14px;color:var(--ink-2)}
+.dot{width:15px;height:15px;border-radius:50%;background:var(--team)}
+
+.atable{display:grid;gap:10px}
+.ahead,.arow{display:grid;grid-template-columns:.85fr 2.5fr .8fr;gap:12px}
+.ahead span{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.cell{height:62px;border:2px dashed var(--line);border-radius:11px;background:var(--paper-2)}
+.rule{background:var(--paper-2);border-left:4px solid var(--team);border-radius:0 12px 12px 0;padding:14px 18px;font-size:17px;color:var(--ink-2)}
+.rule b{color:var(--ink)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--mono);font-size:14px;color:var(--ink-3);padding:0 6px}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <div>
+      <h1>Retro <span class="tn">CYAN</span></h1>
+      <p class="sub">45 minut. Rozmawiamy o tym, <b>jak nam się pracowało</b> — nie o tym, kto co zrobił. Wychodzimy z trzema ustaleniami, każde z imieniem i datą.</p>
+      <p class="sub">Sprint: <span class="fill"></span> &nbsp;·&nbsp; Z poprzedniego retro: <span class="fill" style="min-width:420px"></span></p>
+    </div>
+    <div class="agenda">
+      <div class="ag"><b>1 Puls</b><span>5 min</span></div>
+      <div class="ag"><b>2 Trzymamy<br>· Uwiera</b><span>15 min</span></div>
+      <div class="ag"><b>3 Próbujemy</b><span>10 min</span></div>
+      <div class="ag"><b>4 Ustalenia</b><span>15 min</span></div>
+    </div>
+  </header>
+
+  <div class="row a">
+    <section class="card">
+      <div class="ch"><span class="badge">1 · 5 min</span><h2>Puls</h2></div>
+      <p class="q">Jedna kropka na osobę: <b>jak nam się pracowało w tym sprincie</b>. Rozrzut jest ciekawszy niż średnia.</p>
+      <div class="pulse">
+        <div class="pcol"><span class="pnum">1</span><span class="plab">ciężko</span><div class="pbox"><span>kropki</span></div></div>
+        <div class="pcol"><span class="pnum">2</span><span class="plab">z trudem</span><div class="pbox"><span>kropki</span></div></div>
+        <div class="pcol"><span class="pnum">3</span><span class="plab">znośnie</span><div class="pbox"><span>kropki</span></div></div>
+        <div class="pcol"><span class="pnum">4</span><span class="plab">dobrze</span><div class="pbox"><span>kropki</span></div></div>
+        <div class="pcol"><span class="pnum">5</span><span class="plab">świetnie</span><div class="pbox"><span>kropki</span></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><span class="badge">2 · 15 min</span><h2>Trzymamy · Uwiera</h2></div>
+      <p class="q">Piszemy równolegle i po cichu <b>7 minut</b>. Potem każdy czyta swoje na głos, bez dyskusji.</p>
+      <div class="duo">
+        <div class="col">
+          <h3><span class="k g">trzymamy</span></h3>
+          <p class="q">Co działa i chcemy to zachować.</p>
+          <div class="zone g"><div class="note r1"></div><div class="note r2"></div><div class="note r3"></div></div>
+        </div>
+        <div class="col">
+          <h3><span class="k b">uwiera</span></h3>
+          <p class="q">Co nas spowalnia albo męczy. Konkret, nie ogólnik.</p>
+          <div class="zone b"><div class="note r2"></div><div class="note r4"></div><div class="note r1"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="row b">
+    <section class="card">
+      <div class="ch"><span class="badge">3 · 10 min</span><h2>Co spróbujemy</h2>
+        <span class="vote"><span class="dot"></span><span class="dot"></span> każdy ma 2 kropki</span></div>
+      <p class="q">Na każde „uwiera” piszemy pomysł, co z tym zrobić. <b>Trzy pomysły z największą liczbą kropek</b> idą do ustaleń.</p>
+      <div class="zone t"><div class="note r3"></div><div class="note r1"></div><div class="note r4"></div><div class="note r2"></div><div class="note r1"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><span class="badge">4 · 15 min</span><h2>Trzy ustalenia</h2></div>
+      <p class="q">Maksymalnie <b>trzy</b> zmiany. Każda z imieniem i datą.</p>
+      <div class="atable">
+        <div class="ahead"><span>Kto</span><span>Co zmieniamy</span><span>Do kiedy</span></div>
+        <div class="arow"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+        <div class="arow"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+        <div class="arow"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+      </div>
+      <p class="rule"><b>Zasada:</b> następne retro zaczynamy od rozliczenia tych trzech wierszy. Nic poza nimi nie jest zobowiązaniem zespołu.</p>
+    </section>
+  </div>
+
+  <div class="foot">
+    <span>Retro Cyan · 5 · 15 · 10 · 15 min</span>
+    <span>Wiersz bez imienia i bez daty nie przeżywa do następnego retro.</span>
+  </div>
+</div>
+</body>
+</html>
