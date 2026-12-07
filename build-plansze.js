@@ -22,6 +22,7 @@ const TEAMS = [
   {id: "orange",     label: "Orange",     accent: "#d2591f", variant: "sprint"},
   {id: "commercial", label: "Commercial", accent: "#2f7d55", variant: "sprint"},
   {id: "red",        label: "RED",        accent: "#bd3a28", variant: "sprint"},
+  {id: "commercial-service", label: "Commercial Service", accent: "#6f4bb0", variant: "sprint"},
 ];
 
 const outDir = path.join(__dirname, "plansze");
