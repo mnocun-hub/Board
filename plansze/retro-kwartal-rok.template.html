@@ -36,7 +36,7 @@ h1 .tn{color:var(--team);font-family:var(--mono);font-size:.46em;font-weight:600
 .agenda{display:flex;gap:9px;flex:0 0 auto;flex-wrap:wrap;max-width:860px;justify-content:flex-end}
 .ag{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:8px 13px;text-align:center;min-width:96px}
 .ag b{display:block;font-size:14px;font-weight:700;line-height:1.25}
-.ag span{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+.ag>span{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
 
 /* karty */
 .row{display:grid;gap:18px}
@@ -103,9 +103,17 @@ h2{font-size:25px;font-weight:800;letter-spacing:-.015em}
    w danym wariancie; element widoczny zachowuje swój własny display. */
 body.v-kanban .only-sprint{display:none}
 body.v-sprint .only-kanban{display:none}
+
+/* Warianty długości spotkania. Wersja 60-minutowa to ta sama plansza bez
+   sekcji "Wiecej / Mniej" (jej rolę przejmują zobowiązania) i z krótszymi
+   czasami; numeracja etapów przesuwa się o jeden. */
+body.t-90 .t60{display:none}
+body.t-60 .t90{display:none}
+body.t-60 .only-90{display:none}
+body.t-60 .r3b{grid-template-columns:1fr 1.45fr}
 </style>
 </head>
-<body class="v-__VARIANT__">
+<body class="v-__VARIANT__ t-__LEN__">
 <div class="sheet">
 
   <header class="top">
@@ -114,22 +122,22 @@ body.v-sprint .only-kanban{display:none}
         <span class="mode only-sprint">rytm: sprinty</span>
         <span class="mode only-kanban">rytm: kanban</span>
       </h1>
-      <p class="sub">90 minut. Nie podsumowujemy zadań — szukamy <b>wzorców, które powtarzały się przez cały rok</b>, i decydujemy, co z nimi robimy w nowym kwartale. Pojedynczy incydent to materiał na zwykłe retro, nie na to.</p>
+      <p class="sub"><span class="t90">90 minut.</span><span class="t60">60 minut.</span> Nie podsumowujemy zadań — szukamy <b>wzorców, które powtarzały się przez cały rok</b>, i decydujemy, co z nimi robimy w nowym kwartale. Pojedynczy incydent to materiał na zwykłe retro, nie na to.</p>
       <p class="sub">Zespół: <span class="fill"></span> &nbsp;·&nbsp; Kwartał: <span class="fill" style="min-width:150px"></span> &nbsp;·&nbsp; Rok: <span class="fill" style="min-width:110px"></span> &nbsp;·&nbsp; Prowadzi: <span class="fill" style="min-width:180px"></span></p>
     </div>
     <div class="agenda">
-      <div class="ag"><b>1 Liczby</b><span>10 min</span></div>
-      <div class="ag"><b>2 Oś czasu</b><span>20 min</span></div>
-      <div class="ag"><b>3 Niosło<br>· Kosztowało</b><span>15 min</span></div>
-      <div class="ag"><b>4 Wzorce</b><span>15 min</span></div>
+      <div class="ag"><b>1 Liczby</b><span class="t90">10 min</span><span class="t60">5 min</span></div>
+      <div class="ag"><b>2 Oś czasu</b><span class="t90">20 min</span><span class="t60">15 min</span></div>
+      <div class="ag"><b>3 Niosło<br>· Kosztowało</b><span class="t90">15 min</span><span class="t60">10 min</span></div>
+      <div class="ag"><b>4 Wzorce</b><span class="t90">15 min</span><span class="t60">10 min</span></div>
       <div class="ag"><b>5 Ustalenia<br>z roku</b><span>10 min</span></div>
-      <div class="ag"><b>6 Więcej<br>· Mniej</b><span>10 min</span></div>
-      <div class="ag"><b>7 Zobo-<br>wiązania</b><span>10 min</span></div>
+      <div class="ag only-90"><b>6 Więcej<br>· Mniej</b><span>10 min</span></div>
+      <div class="ag"><b><span class="t90">7</span><span class="t60">6</span> Zobo-<br>wiązania</b><span>10 min</span></div>
     </div>
   </header>
 
   <section class="card">
-    <div class="ch"><span class="badge">2 · 20 min</span><h2>Oś czasu roku</h2>
+    <div class="ch"><span class="badge"><span class="t90">2 · 20 min</span><span class="t60">2 · 15 min</span></span><h2>Oś czasu roku</h2>
       <span class="q">Każdy dokłada karteczki tam, gdzie coś się wydarzyło: premiery, awarie, zmiany w zespole, momenty przeciążenia i momenty dumy. <b>Najpierw fakty, dopiero potem oceny.</b></span></div>
     <div class="lanes">
       <div class="lane"><div class="ql"><b>Q1</b><span>sty–mar</span></div><div class="strip"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div></div>
@@ -142,7 +150,7 @@ body.v-sprint .only-kanban{display:none}
 
   <div class="row r3">
     <section class="card">
-      <div class="ch"><span class="badge">1 · 10 min</span><h2>Liczby na wejściu</h2></div>
+      <div class="ch"><span class="badge"><span class="t90">1 · 10 min</span><span class="t60">1 · 5 min</span></span><h2>Liczby na wejściu</h2></div>
       <p class="q">Wypełniamy <b>przed</b> spotkaniem. Liczby nie oceniają — ustawiają rozmowę na faktach.</p>
       <div class="tiles">
         <div class="tile only-sprint"><b>Sprintów zamkniętych</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
@@ -160,7 +168,7 @@ body.v-sprint .only-kanban{display:none}
     </section>
 
     <section class="card">
-      <div class="ch"><span class="badge">3 · 15 min</span><h2>Co nas niosło · Co nas kosztowało</h2></div>
+      <div class="ch"><span class="badge"><span class="t90">3 · 15 min</span><span class="t60">3 · 10 min</span></span><h2>Co nas niosło · Co nas kosztowało</h2></div>
       <p class="q">Patrzymy na cały rok, nie na ostatni tydzień. <b>Kosztowało</b> znaczy: kosztowało czas, nerwy albo ludzi — nazywamy to wprost, bez szukania winnych.</p>
       <div class="duo">
         <div class="col"><span class="k g">niosło</span>
@@ -171,7 +179,7 @@ body.v-sprint .only-kanban{display:none}
     </section>
 
     <section class="card">
-      <div class="ch"><span class="badge">4 · 15 min</span><h2>Co się powtarzało</h2></div>
+      <div class="ch"><span class="badge"><span class="t90">4 · 15 min</span><span class="t60">4 · 10 min</span></span><h2>Co się powtarzało</h2></div>
       <p class="q only-sprint">Szukamy wzorca, nie incydentu: <b>który problem wracał w kolejnych sprintach?</b> Gdzie planowanie regularnie rozjeżdżało się z tym, co faktycznie robiliśmy?</p>
       <p class="q only-kanban">Szukamy wzorca, nie incydentu: <b>gdzie regularnie tworzyły się kolejki?</b> Co najczęściej zatrzymywało zadania w toku i czy limit pracy w toku (WIP) nam pomagał?</p>
       <div class="col" style="flex:1">
@@ -191,7 +199,7 @@ body.v-sprint .only-kanban{display:none}
       </div>
     </section>
 
-    <section class="card">
+    <section class="card only-90">
       <div class="ch"><span class="badge">6 · 10 min</span><h2>Więcej · Mniej</h2></div>
       <p class="q">Czego chcemy w nowym roku <b>więcej</b>, a czego <b>mniej</b>. Konkret, nie hasło.</p>
       <div class="duo">
@@ -201,7 +209,7 @@ body.v-sprint .only-kanban{display:none}
     </section>
 
     <section class="card">
-      <div class="ch"><span class="badge">7 · 10 min</span><h2>Zobowiązania</h2></div>
+      <div class="ch"><span class="badge"><span class="t90">7 · 10 min</span><span class="t60">6 · 10 min</span></span><h2>Zobowiązania</h2></div>
       <p class="q">Trzy zmiany na <b>najbliższy kwartał</b> — każda z imieniem, datą i sygnałem, po którym poznamy, że zadziałała.</p>
       <div class="atable">
         <div class="ahead"><span>Kto</span><span>Co zmieniamy</span><span>Do kiedy</span><span>Po czym poznamy</span></div>
@@ -215,7 +223,7 @@ body.v-sprint .only-kanban{display:none}
   </div>
 
   <div class="foot">
-    <span>Retro kwartału i roku · __TEAM_LABEL__ · 10 · 20 · 15 · 15 · 10 · 10 · 10 min</span>
+    <span>Retro kwartału i roku · __TEAM_LABEL__ · <span class="t90">10 · 20 · 15 · 15 · 10 · 10 · 10 min = 90</span><span class="t60">5 · 15 · 10 · 10 · 10 · 10 min = 60</span></span>
     <span class="only-sprint">Wzorzec ≠ incydent. Jeden zły sprint to nie wzorzec.</span>
     <span class="only-kanban">Wzorzec ≠ incydent. Jedno zablokowane zadanie to nie wzorzec.</span>
   </div>
