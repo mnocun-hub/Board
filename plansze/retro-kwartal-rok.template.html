@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Retro kwartału i roku — __TEAM_LABEL__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Statyczna plansza do wyrenderowania jako PNG (plansze/retro-kwartal-rok-<zespol>.png).
+   Stała szerokość 2080 px — to nie jest strona responsywna, tylko źródło obrazka.
+   Jeden wygląd, bez trybu ciemnego: obrazek ma wyglądać tak samo wszędzie. */
+:root{
+  --team:__ACCENT__;
+  --bg:#edeff2; --paper:#fff; --paper-2:#f4f6f8; --line:#dce1e7;
+  --ink:#19222e; --ink-2:#4d5b6a; --ink-3:#7f8d9b;
+  --slot:rgba(25,34,46,.2); --slot-bg:rgba(255,255,255,.55);
+  --good:#2e7d47; --good-bg:#e5f1e6; --bad:#b4442e; --bad-bg:#fae8e3;
+  --sans:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:2080px;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.sheet{padding:38px 40px 32px;display:flex;flex-direction:column;gap:18px}
+
+/* nagłówek */
+.top{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:inset 0 5px 0 var(--team);
+  padding:24px 30px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:34px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.025em;line-height:1.05;display:flex;align-items:baseline;gap:14px}
+h1 .tn{color:var(--team);font-family:var(--mono);font-size:.46em;font-weight:600;letter-spacing:.15em}
+.mode{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  border:1.5px solid var(--team);color:var(--team);border-radius:999px;padding:3px 12px;margin-left:4px;vertical-align:middle}
+.sub{color:var(--ink-2);font-size:18px;margin-top:9px;max-width:104ch}
+.sub b{color:var(--ink)}
+.fill{display:inline-block;border-bottom:2px dashed var(--ink-3);min-width:120px}
+.agenda{display:flex;gap:9px;flex:0 0 auto;flex-wrap:wrap;max-width:860px;justify-content:flex-end}
+.ag{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:8px 13px;text-align:center;min-width:96px}
+.ag b{display:block;font-size:14px;font-weight:700;line-height:1.25}
+.ag span{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+
+/* karty */
+.row{display:grid;gap:18px}
+.r3{grid-template-columns:1fr 1.25fr 1.1fr}
+.r3b{grid-template-columns:1.05fr .95fr 1.3fr}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.ch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:13.5px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-2);padding:4px 10px;border-radius:999px;white-space:nowrap}
+h2{font-size:25px;font-weight:800;letter-spacing:-.015em}
+.q{color:var(--ink-2);font-size:16.5px}
+.q b{color:var(--ink)}
+.hint{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+
+/* oś czasu */
+.lanes{display:flex;flex-direction:column;gap:10px}
+.lane{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:stretch}
+.lane .ql{background:var(--paper-2);border:1px solid var(--line);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px}
+.lane .ql b{font-size:20px;font-weight:800}
+.lane .ql span{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+.lane.now .ql{border-color:var(--team);box-shadow:0 0 0 1.5px var(--team);background:var(--paper)}
+.lane.now .ql b{color:var(--team)}
+.strip{border:2px dashed var(--line);border-radius:12px;background:var(--paper-2);padding:12px;display:flex;gap:12px}
+.lane.now .strip{border-color:var(--team);background:rgba(255,255,255,.7)}
+.slot{flex:1;height:84px;border:2px dashed var(--slot);border-radius:3px 3px 11px 3px;background:var(--slot-bg)}
+
+/* liczby */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;background:var(--paper-2);padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.tile b{font-size:15.5px;line-height:1.25}
+.tile .two{display:flex;gap:10px}
+.tile .box{flex:1;border:2px dashed var(--slot);border-radius:9px;background:var(--slot-bg);height:54px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.tile .box span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* strefy karteczek */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}
+.col{display:flex;flex-direction:column;gap:8px}
+.k{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:5px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;width:max-content}
+.k.g{background:var(--good-bg);color:var(--good)}
+.k.b{background:var(--bad-bg);color:var(--bad)}
+.k.t{background:color-mix(in srgb,var(--team) 14%,#fff);color:var(--team)}
+.zone{border:2px dashed var(--line);border-radius:13px;background:var(--paper-2);padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;flex:1;min-height:150px}
+.zone.g{background:var(--good-bg);border-color:rgba(46,125,71,.38)}
+.zone.b{background:var(--bad-bg);border-color:rgba(180,68,46,.38)}
+.zone.t{background:color-mix(in srgb,var(--team) 8%,#fff);border-color:color-mix(in srgb,var(--team) 42%,transparent)}
+/* Sloty rozkładają się równo niezależnie od szerokości strefy — w wąskiej kolumnie
+   wychodzą dwa w rzędzie, w szerokiej trzy lub cztery. */
+.note{flex:1 1 130px;max-width:200px;height:94px;border:2px dashed var(--slot);background:var(--slot-bg);border-radius:3px 3px 12px 3px}
+.note.w{flex:1 1 100%;max-width:none}
+
+/* zobowiązania */
+.atable{display:grid;gap:9px}
+.ahead,.arow{display:grid;grid-template-columns:.8fr 2.4fr .75fr .95fr;gap:10px}
+.ahead span{font-family:var(--mono);font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.cell{height:58px;border:2px dashed var(--slot);border-radius:10px;background:var(--slot-bg)}
+.year{border:2px solid var(--team);border-radius:12px;background:color-mix(in srgb,var(--team) 7%,#fff);padding:12px 15px;display:flex;flex-direction:column;gap:8px}
+.year b{font-size:16px}
+.year .cell{height:52px;border-color:color-mix(in srgb,var(--team) 45%,transparent)}
+.rule{background:var(--paper-2);border-left:4px solid var(--team);border-radius:0 12px 12px 0;padding:13px 17px;font-size:16.5px;color:var(--ink-2)}
+.rule b{color:var(--ink)}
+.foot{display:flex;justify-content:space-between;gap:20px;font-family:var(--mono);font-size:13.5px;color:var(--ink-3);padding:0 6px}
+
+/* Warianty rytmu pracy — na końcu arkusza i z selektorem na body, żeby wygrać
+   z regułami takimi jak .tile{display:flex}. Ukrywamy tylko to, czego nie ma
+   w danym wariancie; element widoczny zachowuje swój własny display. */
+body.v-kanban .only-sprint{display:none}
+body.v-sprint .only-kanban{display:none}
+</style>
+</head>
+<body class="v-__VARIANT__">
+<div class="sheet">
+
+  <header class="top">
+    <div>
+      <h1>Retro kwartału i roku <span class="tn">__TEAM_LABEL__</span>
+        <span class="mode only-sprint">rytm: sprinty</span>
+        <span class="mode only-kanban">rytm: kanban</span>
+      </h1>
+      <p class="sub">90 minut. Nie podsumowujemy zadań — szukamy <b>wzorców, które powtarzały się przez cały rok</b>, i decydujemy, co z nimi robimy w nowym kwartale. Pojedynczy incydent to materiał na zwykłe retro, nie na to.</p>
+      <p class="sub">Zespół: <span class="fill"></span> &nbsp;·&nbsp; Kwartał: <span class="fill" style="min-width:150px"></span> &nbsp;·&nbsp; Rok: <span class="fill" style="min-width:110px"></span> &nbsp;·&nbsp; Prowadzi: <span class="fill" style="min-width:180px"></span></p>
+    </div>
+    <div class="agenda">
+      <div class="ag"><b>1 Liczby</b><span>10 min</span></div>
+      <div class="ag"><b>2 Oś czasu</b><span>20 min</span></div>
+      <div class="ag"><b>3 Niosło<br>· Kosztowało</b><span>15 min</span></div>
+      <div class="ag"><b>4 Wzorce</b><span>15 min</span></div>
+      <div class="ag"><b>5 Ustalenia<br>z roku</b><span>10 min</span></div>
+      <div class="ag"><b>6 Więcej<br>· Mniej</b><span>10 min</span></div>
+      <div class="ag"><b>7 Zobo-<br>wiązania</b><span>10 min</span></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="ch"><span class="badge">2 · 20 min</span><h2>Oś czasu roku</h2>
+      <span class="q">Każdy dokłada karteczki tam, gdzie coś się wydarzyło: premiery, awarie, zmiany w zespole, momenty przeciążenia i momenty dumy. <b>Najpierw fakty, dopiero potem oceny.</b></span></div>
+    <div class="lanes">
+      <div class="lane"><div class="ql"><b>Q1</b><span>sty–mar</span></div><div class="strip"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div></div>
+      <div class="lane"><div class="ql"><b>Q2</b><span>kwi–cze</span></div><div class="strip"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div></div>
+      <div class="lane"><div class="ql"><b>Q3</b><span>lip–wrz</span></div><div class="strip"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div></div>
+      <div class="lane now"><div class="ql"><b>Q4</b><span>paź–gru</span></div><div class="strip"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div></div>
+    </div>
+    <p class="hint">Obramowany kwartał to ten, który właśnie zamykamy — od niego zaczynamy rozmowę i do niego wracamy w zobowiązaniach.</p>
+  </section>
+
+  <div class="row r3">
+    <section class="card">
+      <div class="ch"><span class="badge">1 · 10 min</span><h2>Liczby na wejściu</h2></div>
+      <p class="q">Wypełniamy <b>przed</b> spotkaniem. Liczby nie oceniają — ustawiają rozmowę na faktach.</p>
+      <div class="tiles">
+        <div class="tile only-sprint"><b>Sprintów zamkniętych</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+        <div class="tile only-sprint"><b>Dowiezione w sprincie / wzięte</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+        <div class="tile only-sprint"><b>Ile razy zakres zmienił się w trakcie</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+        <div class="tile only-sprint"><b>Retro, które naprawdę się odbyły</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+
+        <div class="tile only-kanban"><b>Zadań zakończonych</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+        <div class="tile only-kanban"><b>Mediana czasu przejścia (dni)</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+        <div class="tile only-kanban"><b>Najdłużej otwarte zadanie (dni)</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+        <div class="tile only-kanban"><b>Zadania zablokowane / średni WIP</b><div class="two"><div class="box"><span>kwartał</span></div><div class="box"><span>rok</span></div></div></div>
+      </div>
+      <p class="q only-sprint"><b>Jedno pytanie do liczb:</b> co nas w nich zaskakuje — i czego one nie pokazują?</p>
+      <p class="q only-kanban"><b>Jedno pytanie do liczb:</b> gdzie czas przejścia rósł i co się wtedy działo w zespole?</p>
+    </section>
+
+    <section class="card">
+      <div class="ch"><span class="badge">3 · 15 min</span><h2>Co nas niosło · Co nas kosztowało</h2></div>
+      <p class="q">Patrzymy na cały rok, nie na ostatni tydzień. <b>Kosztowało</b> znaczy: kosztowało czas, nerwy albo ludzi — nazywamy to wprost, bez szukania winnych.</p>
+      <div class="duo">
+        <div class="col"><span class="k g">niosło</span>
+          <div class="zone g"><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div></div></div>
+        <div class="col"><span class="k b">kosztowało</span>
+          <div class="zone b"><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><span class="badge">4 · 15 min</span><h2>Co się powtarzało</h2></div>
+      <p class="q only-sprint">Szukamy wzorca, nie incydentu: <b>który problem wracał w kolejnych sprintach?</b> Gdzie planowanie regularnie rozjeżdżało się z tym, co faktycznie robiliśmy?</p>
+      <p class="q only-kanban">Szukamy wzorca, nie incydentu: <b>gdzie regularnie tworzyły się kolejki?</b> Co najczęściej zatrzymywało zadania w toku i czy limit pracy w toku (WIP) nam pomagał?</p>
+      <div class="col" style="flex:1">
+        <span class="k t">wzorzec = wracał co najmniej trzy razy</span>
+        <div class="zone t"><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="row r3b">
+    <section class="card">
+      <div class="ch"><span class="badge">5 · 10 min</span><h2>Co zostało z naszych ustaleń</h2></div>
+      <p class="q">Zmiany, które wprowadzaliśmy w ciągu roku: <b>które weszły nam w krew, a które cicho umarły</b> — i dlaczego.</p>
+      <div class="duo">
+        <div class="col"><span class="k g">weszło w krew</span><div class="zone g"><div class="note w"></div><div class="note w"></div></div></div>
+        <div class="col"><span class="k b">umarło po cichu</span><div class="zone b"><div class="note w"></div><div class="note w"></div></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><span class="badge">6 · 10 min</span><h2>Więcej · Mniej</h2></div>
+      <p class="q">Czego chcemy w nowym roku <b>więcej</b>, a czego <b>mniej</b>. Konkret, nie hasło.</p>
+      <div class="duo">
+        <div class="col"><span class="k g">więcej</span><div class="zone g"><div class="note w"></div><div class="note w"></div></div></div>
+        <div class="col"><span class="k b">mniej</span><div class="zone b"><div class="note w"></div><div class="note w"></div></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><span class="badge">7 · 10 min</span><h2>Zobowiązania</h2></div>
+      <p class="q">Trzy zmiany na <b>najbliższy kwartał</b> — każda z imieniem, datą i sygnałem, po którym poznamy, że zadziałała.</p>
+      <div class="atable">
+        <div class="ahead"><span>Kto</span><span>Co zmieniamy</span><span>Do kiedy</span><span>Po czym poznamy</span></div>
+        <div class="arow"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+        <div class="arow"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+        <div class="arow"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+      </div>
+      <div class="year"><b>Jedna rzecz na cały rok — nasz kierunek, nie zadanie:</b><div class="cell"></div></div>
+      <p class="rule"><b>Zasada:</b> rok bez werdyktu to tylko wspomnienia. Zobowiązanie bez imienia i bez daty nie przeżyje do następnego kwartału — zaczniemy od rozliczenia tych czterech pól.</p>
+    </section>
+  </div>
+
+  <div class="foot">
+    <span>Retro kwartału i roku · __TEAM_LABEL__ · 10 · 20 · 15 · 15 · 10 · 10 · 10 min</span>
+    <span class="only-sprint">Wzorzec ≠ incydent. Jeden zły sprint to nie wzorzec.</span>
+    <span class="only-kanban">Wzorzec ≠ incydent. Jedno zablokowane zadanie to nie wzorzec.</span>
+  </div>
+</div>
+</body>
+</html>
